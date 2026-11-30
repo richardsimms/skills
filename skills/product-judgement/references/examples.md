@@ -1,0 +1,43 @@
+# Worked examples
+
+Synthetic cases showing the step 5 tree. Not reports of real experiments. They deliberately differ from the cases in `evals/`, so the evaluation measures the process, not memorised answers.
+
+## Pop-up tips on every app open
+
+**Request:** The head of growth wants a tips carousel to show each time the app opens. No research or usage data.
+
+- Problem: users struggle to [unknown] → the problem is not Observed.
+- Head of growth asking: Assumed demand.
+- Options: do nothing · carousel on every open · tips shown once, beside the feature they explain.
+- Tree: no hard constraint → problem not Observed → **Test** the problem. Confidence Low.
+- Next step (rung 1–2): read support contacts and feature-usage data for what users fail to discover. Guardrail: time to first action after opening, and dismissals. Thresholds: to establish.
+
+## Payouts without an ID check
+
+**Request:** Skip identity checks on payouts to speed them up; regulation requires the check.
+
+- Tree: hard constraint blocks the proposal → **Stop** skipping the check.
+- Best option within the constraint: start the check earlier, at signup, so payout day has nothing left to verify. Measure time to payout and failed checks.
+
+## Receipt download with real demand
+
+**Request:** Support handled 60 requests last month for a PDF receipt; customers have no way to get one themselves; the billing data exists. Receipt download, or a full billing portal?
+
+- Problem and riskiest assumption (a download gives them their receipt) both Observed.
+- Portal: solves problems nobody reported, at many times the cost.
+- Tree: **Build** the download. Confidence High.
+- Verify it works: correct amounts, only the account owner's receipts, keyboard accessible. Check it helped: receipt requests to support fall (baseline: last month's 60).
+
+## Recommendations with mixed results
+
+**Request:** A recommendations pilot raised product clicks, but returns went up. Cause unknown. The product lead wants it on for everyone this week.
+
+- Clicks: Observed activity. Returns up: Observed. Recommendations caused the returns: Inferred at most.
+- Tree: riskiest assumption (recommendations help people buy things they keep) not Observed, harm not proven → **Test**. Confidence Low.
+- Safe "this week": keep the pilot at its size with a holdout, look at which recommended items get returned, stop if returns stay above the holdout.
+
+## Not this skill
+
+**Request:** Rename "Submit" to "Send" on an approved form, as the brief says.
+
+Already decided, a copy change → skip the skill and do it.
