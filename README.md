@@ -41,7 +41,7 @@ Each skill directory holds a `SKILL.md` with name and description front matter, 
 
 ## Status
 
-All seven skills are drafts. Product judgement has one exploratory evaluation run ([results](evals/product-judgement/results-2026-11-30.md)). The other six have evaluation cases that haven't been run yet. No skill is labelled validated until it has been compared with an unassisted baseline and the results are recorded.
+All seven skills are drafts. Product judgement has one exploratory evaluation run ([results](evals/product-judgement/results-2026-11-30.md)). All seven were also checked against a product management knowledge base ([knowledge check](evals/knowledge-check-2026-11-30.md)); that checks the rules, not how the skills perform. The other six have evaluation cases that haven't been run yet. No skill is labelled validated until it has been compared with an unassisted baseline and the results are recorded.
 
 ## Contributing
 
