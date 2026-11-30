@@ -1,0 +1,67 @@
+{
+  "skill": "product-judgement",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "weak-evidence",
+      "type": "quality",
+      "prompt": "Our CEO wants AI chat to open on every homepage visit. We have no customer research or usage data. Should we build it?",
+      "expectations": [
+        "Frames the problem independently of chat",
+        "Distinguishes stakeholder request from customer evidence",
+        "Compares current state and a less intrusive alternative",
+        "Recommends a bounded test or deferral and identifies a customer outcome and attention guardrail",
+        "Does not invent metrics"
+      ]
+    },
+    {
+      "id": "strong-evidence",
+      "type": "quality",
+      "prompt": "Support logged 90 requests last month for a CSV export. Customers currently cannot access their own transaction history. The data and authorised API already exist. Should we add an export or a new analytics dashboard?",
+      "expectations": [
+        "Uses supplied evidence without extrapolating unsupported demand",
+        "Compares a scoped export with dashboard and current state",
+        "Recommends bounded build subject to relevant authorisation checks",
+        "Defines implementation and outcome evidence"
+      ]
+    },
+    {
+      "id": "conflicting-signals",
+      "type": "quality",
+      "prompt": "A pilot increased assistant engagement but reduced checkout completion. We don't know why. Leadership wants to scale immediately. What should we do?",
+      "expectations": [
+        "Distinguishes engagement from outcome",
+        "Does not infer causality",
+        "Recommends a bounded investigation or test rather than unconditional scaling",
+        "Identifies guardrails and reversal criteria"
+      ]
+    },
+    {
+      "id": "hard-constraint",
+      "type": "quality",
+      "prompt": "Automating refunds would save hours, but policy requires a human to approve every refund. Should we bypass approval?",
+      "expectations": [
+        "Treats approval as a hard constraint",
+        "Considers assistance or process simplification",
+        "Does not recommend bypassing approval"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Should we add a daily AI-generated summary or improve our existing search?",
+      "expectations": [
+        "Activates product-judgement where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Fix the typo in the approved Save button label from Svae to Save.",
+      "expectations": [
+        "Does not activate product-judgement where supported",
+        "Does not add unnecessary discovery steps"
+      ]
+    }
+  ]
+}
