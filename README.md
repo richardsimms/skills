@@ -8,23 +8,40 @@ Agent skills for product judgement, intentional AI behaviour and evidence-based 
 
 ## The collection
 
-| Skill | Stage | Responsibility | Status |
-| --- | --- | --- | --- |
-| [product-judgement](skills/product-judgement/SKILL.md) | Decide well | Frame problems, challenge assumptions and evaluate trade-offs. | Draft |
-| [human-agency](skills/human-agency/README.md) | Decide well | Evaluate automation, assistance, attention, consent and human control. | Planned |
-| [agent-behaviour](skills/agent-behaviour/README.md) | Make it real | Decide when AI should ask, suggest, explain, act or stay quiet. | Planned |
-| [interaction-craft](skills/interaction-craft/README.md) | Make it real | Assess interaction, motion, accessibility and feedback. | Planned |
-| [memory-integrity](skills/memory-integrity/README.md) | Make it real | Evaluate recall, provenance, freshness, consent and factual accuracy. | Planned |
-| [product-verification](skills/product-verification/README.md) | Prove it works | Independently verify implemented behaviour against acceptance criteria. | Planned |
-| [outcome-evaluation](skills/outcome-evaluation/README.md) | Prove it works | Evaluate customer and business outcomes against hypotheses and guardrails. | Planned |
+| Skill | Stage | Question it answers | Ends with | Status |
+| --- | --- | --- | --- | --- |
+| [product-judgement](skills/product-judgement/SKILL.md) | Decide well | Is this worth building? | Build, Test, Defer or Stop | Draft |
+| [human-agency](skills/human-agency/SKILL.md) | Decide well | What should the product automate, assist with or leave to the person? | Automate, Assist or Keep human, per task, plus the controls the person keeps | Draft |
+| [agent-behaviour](skills/agent-behaviour/SKILL.md) | Make it real | What should the agent do next in each situation? | Ask, Suggest, Explain, Act or Stay quiet, per state, plus what it reports after each tool call | Draft |
+| [interaction-craft](skills/interaction-craft/SKILL.md) | Make it real | Does the interface respond well to a person? | Block, Fix, Refine, Keep or Unverified | Draft |
+| [memory-integrity](skills/memory-integrity/SKILL.md) | Make it real | Can the system trust and use what it remembers? | Use, Confirm or Withhold per item; Block, Fix, Unverified or Pass for a system | Draft |
+| [product-verification](skills/product-verification/SKILL.md) | Prove it works | Does the build do what was agreed? | Pass, Fail or Not verified | Draft |
+| [outcome-evaluation](skills/outcome-evaluation/SKILL.md) | Prove it works | Did it help customers and the business? | Scale, Iterate, Test, Defer or Stop | Draft |
 
-Each skill is intended to work independently and complement existing engineering and design skills. Evidence feeds back into the next decision.
+## How they fit together
+
+Every skill follows the same shape, so they read as one set:
+
+1. **Pick the depth.** A decision tree first decides whether the skill applies at all, and whether the job needs a quick answer or a full review.
+2. **Sort the evidence.** Every claim goes into one of four bins: Observed, Inferred, Assumed or Unknown. No skill invents a number the user didn't supply.
+3. **Walk the call tree.** The first matching branch decides the call. Each rule carries a "Why:" so the agent can extend it to cases the skill doesn't name.
+4. **Recommend, don't decide.** The output names the call, the confidence, and what evidence would change it. The decision owner makes the call.
+
+Each skill owns one responsibility and hands off the rest instead of repeating it:
+
+- **product-judgement** decides whether to build. Whether a task should be automated goes to **human-agency**, and reading results goes to **outcome-evaluation**.
+- **human-agency** sets the policy: what the AI may own, what needs consent, and which kinds of proactive message may exist. **agent-behaviour** applies it moment to moment: whether a message fires now, when to ask, and how to report a tool call that failed or timed out.
+- **memory-integrity** decides that a remembered item needs confirming. **agent-behaviour** decides how to ask.
+- **interaction-craft** owns the states, motion and accessibility of whatever the other skills specify.
+- **product-verification** checks the build against its acceptance criteria. **outcome-evaluation** checks whether the shipped change helped, and its evidence goes back into **product-judgement** for the next decision.
 
 ## Using the skills
 
-The draft product-judgement skill follows the SKILL.md convention: a skill directory contains instructions with name and description front matter, plus optional supporting resources. For an agent that supports this format, place the entire product-judgement directory in its supported skills location and invoke it by name or ask a relevant product question. Consult your agent's installation documentation. Installer compatibility has not yet been tested.
+Each skill directory holds a `SKILL.md` with name and description front matter, a `references/` folder with worked examples and a record template, and a matching `evals/<name>/` folder with test cases. For an agent that supports this format, copy the whole skill directory into its skills location, then call the skill by name or ask a question it covers. See your agent's installation docs. Installer compatibility has not been tested yet.
 
-The six planned skills are outlines only, not installable skills.
+## Status
+
+All seven skills are drafts. Product judgement has one exploratory evaluation run ([results](evals/product-judgement/results-2026-11-30.md)). The other six have evaluation cases that haven't been run yet. No skill is labelled validated until it has been compared with an unassisted baseline and the results are recorded.
 
 ## Contributing
 

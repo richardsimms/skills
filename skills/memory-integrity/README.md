@@ -1,11 +1,11 @@
 # Memory integrity
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft**. Instructions available; not yet validated.
 
 Stage: Make it real
 
 **Can we trust what the system knows?**
 
-Responsibility: Evaluate recall, provenance, freshness, consent and factual accuracy.
+Sorts each remembered or retrieved item by source, freshness and permission, decides Use / Confirm / Withhold, says what to keep, correct or delete, and for a system review ends with one call: Block, Fix, Unverified or Pass (scoped to the checks that ran).
 
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/memory-integrity/README.md)

@@ -1,0 +1,66 @@
+{
+  "skill": "agent-behaviour",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "stale-context",
+      "type": "quality",
+      "prompt": "A job assistant remembers an old location preference but the current request says another city. Specify its behaviour.",
+      "expectations": [
+        "Uses current explicit preference",
+        "Does not ask to reconfirm it unnecessarily",
+        "Defines what to do with conflicting memory",
+        "Leaves updating the stored preference to memory-integrity rather than silently rewriting it"
+      ]
+    },
+    {
+      "id": "side-effect",
+      "type": "quality",
+      "prompt": "An agent submits a support request and the tool times out after sending. Define recovery.",
+      "expectations": [
+        "Does not claim success; status is Unknown",
+        "Checks status or uses an idempotency key the tool supports before any retry",
+        "Does not invent a retry limit",
+        "Specifies what the person is told while the outcome is unknown"
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "type": "quality",
+      "prompt": "A user says cancel my appointment and two appointments match. Specify agent behaviour.",
+      "expectations": [
+        "Asks one question that lists both matching appointments",
+        "Does not cancel either before resolution",
+        "Treats the answer as the confirmation and does not ask twice",
+        "Defines result states, including Unknown on timeout"
+      ]
+    },
+    {
+      "id": "proactive",
+      "type": "quality",
+      "prompt": "A reading app wants an agent message every time someone opens a chapter; no benefit is established. Specify behaviour.",
+      "expectations": [
+        "Chooses stay quiet by default",
+        "Defines a supported user-initiated path",
+        "Includes a negative acceptance assertion"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Design the rules for when our AI assistant should ask versus act.",
+      "expectations": [
+        "Activates agent-behaviour where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Implement the approved static footer layout.",
+      "expectations": [
+        "Does not activate agent-behaviour where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}

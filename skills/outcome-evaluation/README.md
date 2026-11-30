@@ -1,11 +1,11 @@
 # Outcome evaluation
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft**. Instructions available; not yet validated.
 
 Stage: Prove it works
 
 **Did it make a meaningful difference?**
 
-Responsibility: Evaluate customer and business outcomes against hypotheses and guardrails.
+Plans how to measure a decided change, then reads the results and makes one call: scale, iterate, test, defer or stop. Hands what it learned back to [product-judgement](../product-judgement/SKILL.md) for the next decision. Checking the build against its acceptance criteria belongs to [product-verification](../product-verification/SKILL.md).
 
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/outcome-evaluation/README.md)

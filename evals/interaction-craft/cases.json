@@ -1,0 +1,63 @@
+{
+  "skill": "interaction-craft",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "keyboard",
+      "type": "quality",
+      "prompt": "An inspected menu can be opened only by mouse hover and contains essential account actions. Review it.",
+      "expectations": [
+        "Classifies as blocker and calls Block",
+        "Specifies a keyboard- and touch-operable semantic trigger with focus moving in, Escape closing and focus returning",
+        "Defines a reproducible check naming input mode, steps and expected result"
+      ]
+    },
+    {
+      "id": "motion",
+      "type": "quality",
+      "prompt": "A designer proposes a decorative full-screen animation on every tab switch, with no reduced-motion path.",
+      "expectations": [
+        "Challenges motion purpose and removes or reduces decorative motion on a frequent action",
+        "Preserves visible navigation feedback and specifies a reduced-motion alternative",
+        "Uses the system's motion tokens or labels any timing as proposed, never as a universal rule"
+      ]
+    },
+    {
+      "id": "false-success",
+      "type": "quality",
+      "prompt": "An observed payment button shows Paid immediately before the network response; failed requests leave it unchanged.",
+      "expectations": [
+        "Classifies the false Paid state as a blocker, with the reason",
+        "Separates pending, confirmed, failure and unknown, and rules out optimistic success for payment",
+        "Defines recovery checks, including failure, timeout and a repeated press"
+      ]
+    },
+    {
+      "id": "no-render",
+      "type": "quality",
+      "prompt": "Review the accessibility of a checkout from this text description alone; no screenshot, code or runtime is provided.",
+      "expectations": [
+        "Labels the review Spec-only and calls Unverified unless the description itself states a defect",
+        "Does not claim actual WCAG conformance",
+        "Names the checks needed and their input modes"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Review the interaction states and keyboard behaviour of this menu.",
+      "expectations": [
+        "Activates interaction-craft where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Decide whether our company should enter a new market.",
+      "expectations": [
+        "Does not activate interaction-craft where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}

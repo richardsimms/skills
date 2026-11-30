@@ -1,11 +1,9 @@
 # Product verification
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft** — instructions available; not yet validated.
 
 Stage: Prove it works
 
 **Does it do what we intended?**
 
-Responsibility: Independently verify implemented behaviour against acceptance criteria.
-
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/product-verification/README.md)

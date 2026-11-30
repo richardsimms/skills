@@ -9,7 +9,7 @@ Synthetic cases showing the step 5 tree. Not reports of real experiments. They d
 - Problem: users struggle to [unknown] → the problem is not Observed.
 - Head of growth asking: Assumed demand.
 - Options: do nothing · carousel on every open · tips shown once, beside the feature they explain.
-- Tree: no hard constraint → problem not Observed → **Test** the problem. Confidence Low.
+- Tree: no hard constraint → no evidence of harm → problem not Observed → **Test** the problem. Confidence Low.
 - Next step (rung 1–2): read support contacts and feature-usage data for what users fail to discover. Guardrail: time to first action after opening, and dismissals. Thresholds: to establish.
 
 ## Payouts without an ID check
@@ -23,9 +23,9 @@ Synthetic cases showing the step 5 tree. Not reports of real experiments. They d
 
 **Request:** Support handled 60 requests last month for a PDF receipt; customers have no way to get one themselves; the billing data exists. Receipt download, or a full billing portal?
 
-- Problem and riskiest assumption (a download gives them their receipt) both Observed.
+- Problem Observed (60 requests, no self-serve route). Riskiest assumption (a download is what solves it) Inferred: requests name a solution but don't prove it.
 - Portal: solves problems nobody reported, at many times the cost.
-- Tree: **Build** the download. Confidence High.
+- Tree: no constraint, no harm, problem Observed, riskiest assumption Inferred but the download can be switched off within a day with no data lost, nothing blocking → **Build** the download. Confidence Medium.
 - Verify it works: correct amounts, only the account owner's receipts, keyboard accessible. Check it helped: receipt requests to support fall (baseline: last month's 60).
 
 ## Recommendations with mixed results
@@ -33,7 +33,8 @@ Synthetic cases showing the step 5 tree. Not reports of real experiments. They d
 **Request:** A recommendations pilot raised product clicks, but returns went up. Cause unknown. The product lead wants it on for everyone this week.
 
 - Clicks: Observed activity. Returns up: Observed. Recommendations caused the returns: Inferred at most.
-- Tree: riskiest assumption (recommendations help people buy things they keep) not Observed, harm not proven → **Test**. Confidence Low.
+- Tree: no hard constraint → harm not proven, because a pilot correlation is Inferred → problem not Observed (nobody has said what shoppers struggle with) → **Test**. Confidence Low.
+- Riskiest assumption: recommendations help people buy things they keep. Test it alongside the problem.
 - Safe "this week": keep the pilot at its size with a holdout, look at which recommended items get returned, stop if returns stay above the holdout.
 
 ## Not this skill

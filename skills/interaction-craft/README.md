@@ -1,11 +1,11 @@
 # Interaction craft
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft** — instructions available; not yet validated.
 
 Stage: Make it real
 
 **Does it feel right to use?**
 
-Responsibility: Assess interaction, motion, accessibility and feedback.
+Reviews or specifies how an interface responds: states, feedback, motion, keyboard, touch, focus, accessibility and recovery. Ends with one call (Block, Fix, Refine, Keep or Unverified), the smallest corrections and repeatable checks. Defaults cite established standards (WCAG 2.2 AA, response-time limits, platform target sizes); a project's own design system overrides them.
 
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/interaction-craft/README.md)
