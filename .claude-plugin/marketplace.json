@@ -1,0 +1,27 @@
+{
+  "name": "richardsimms",
+  "owner": {
+    "name": "Richard Simms",
+    "url": "https://www.rsimms.com"
+  },
+  "metadata": {
+    "description": "Skills for product builders by Richard Simms."
+  },
+  "plugins": [
+    {
+      "name": "product-builder",
+      "source": "./",
+      "description": "Seven agent skills for product judgement, intentional AI behaviour and evidence-based development: decide well, make it real, prove it works.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Richard Simms",
+        "url": "https://www.rsimms.com"
+      },
+      "homepage": "https://www.rsimms.com/skills",
+      "repository": "https://github.com/richardsimms/skills",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["product", "product-management", "ai-agents", "evaluation"]
+    }
+  ]
+}

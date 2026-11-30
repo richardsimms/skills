@@ -35,9 +35,36 @@ Each skill owns one responsibility and hands off the rest instead of repeating i
 - **interaction-craft** owns the states, motion and accessibility of whatever the other skills specify.
 - **product-verification** checks the build against its acceptance criteria. **outcome-evaluation** checks whether the shipped change helped, and its evidence goes back into **product-judgement** for the next decision.
 
-## Using the skills
+## Install
 
-Each skill directory holds a `SKILL.md` with name and description front matter, a `references/` folder with worked examples and a record template, and a matching `evals/<name>/` folder with test cases. For an agent that supports this format, copy the whole skill directory into its skills location, then call the skill by name or ask a question it covers. See your agent's installation docs. Installer compatibility has not been tested yet.
+### Claude Code plugin
+
+The repository is its own plugin marketplace. In Claude Code, add it, then install the plugin:
+
+```
+/plugin marketplace add richardsimms/skills
+/plugin install product-builder@richardsimms
+```
+
+On Claude Code 2.1.275 or later, one line does both:
+
+```
+/plugin install product-builder --marketplace richardsimms/skills
+```
+
+The seven skills then load as `product-builder:<skill>`, for example `product-builder:product-judgement`. Claude picks one up when your question matches its description, or you can name it. Run `/plugin marketplace update richardsimms` to pick up new versions.
+
+### Any agent, with the skills CLI
+
+```
+npx skills add richardsimms/skills --skill '*'
+```
+
+Install one skill with `--skill <name>`, for example `--skill product-judgement`.
+
+### By hand
+
+Each skill directory holds a `SKILL.md` with name and description front matter, a `references/` folder with worked examples and a record template, and a matching `evals/<name>/` folder with test cases. For an agent that supports this format, copy the whole skill directory into its skills location, then call the skill by name or ask a question it covers.
 
 ## Status
 
