@@ -85,6 +85,8 @@ Why (c) has no exception: a standing rule is written before the case it will mee
 
 **Removing friction**: a confirmation that asks again for an action already approved at this scope is Mechanical; remove it. A confirmation that shows a consequence the person hasn't seen yet is Protective; keep it. Why: redundant prompts train people to click through the one that matters.
 
+**Widen in steps.** A new AI capability starts at Assist, or at Automate for the narrowest written scope. Move one step wider (a bigger scope, a higher limit, fewer previews) only when the step before has Observed results: errors found, caught and recovered. Why: autonomy is earned by evidence, and a narrow start shows what the system can do before its mistakes are expensive.
+
 AUTOMATE is a design recommendation for the owner, never permission for you or the product to act.
 
 ## 5. Price the person's attention

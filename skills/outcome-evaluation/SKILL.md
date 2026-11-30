@@ -62,7 +62,7 @@ Why the order: a Scale call spends the change on everyone, so the evidence for i
 
 For an experiment, fix before any result is seen: assignment unit · eligibility · exposure event · primary metric · guardrails · decision rule · size or duration · analysis method. Add one line for each threat the design is exposed to: sample-ratio mismatch, contamination between groups, attrition, novelty, seasonality, many metrics tested at once.
 
-For an AI quality eval, in this order: deterministic checks for anything checkable (format, tool calls, permissions) · a held-out human-labelled set with representative, adversarial and critical-failure cases · a baseline (current system or no AI) · a model judge only after it matches human labels on the critical classes. Use authorised or synthetic cases only. Why: a judge that agrees on easy cases and misses critical ones looks accurate and is useless. A passing quality eval shows the output is good, not that customers are better off; keep it separate from live impact.
+For an AI quality eval, in this order: error analysis first (one domain expert reads a random sample of real traces, writes what went wrong and a pass or fail for each, then groups the failures into classes; the classes become the metrics) · deterministic checks for anything checkable (format, tool calls, permissions) · a held-out human-labelled set with representative, adversarial and critical-failure cases · a baseline (current system or no AI) · a model judge only after it matches human labels on the critical classes. Every check scores pass or fail for one failure class, never a 1 to 5 scale, and generic scores ("hallucination", "toxicity") are never the primary metric. Why: failure classes taken from your own traces point at a fix, while a generic score or a scale average points at nothing. Use authorised or synthetic cases only. Why: a judge that agrees on easy cases and misses critical ones looks accurate and is useless. A passing quality eval shows the output is good, not that customers are better off; keep it separate from live impact.
 
 ## 4. Sort the evidence into four bins
 
@@ -82,6 +82,7 @@ Before reading direction, check in this order. If check 1 or 2 fails, the call i
 Then:
 - **A correlation without a controlled comparison is Inferred, never causal.** Opt-in users differ from everyone else before they opt in.
 - **Report counts, intervals or significance only if supplied, or computed from supplied data with the method stated.** Why: an unstated method makes the number unverifiable.
+- **A surprisingly large win gets checked before it's believed.** Look for a sample-ratio mismatch, a logging change or a broken exposure before reading it as an effect. Why: most changes don't move the outcome, so a big jump is more often a broken measurement than a breakthrough.
 - **No average cancels a failed guardrail or hard constraint.** Why: the customers harmed are not compensated by the customers helped.
 
 ## 5. Make the call

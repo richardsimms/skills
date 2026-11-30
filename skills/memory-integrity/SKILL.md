@@ -100,7 +100,7 @@ List the checks that would show the memory works, run on synthetic or authorised
 - Deterministic: **isolation** (no other person's or tenant's items return) and **deletion and correction** (no deleted or superseded item returns, including from derived copies).
 - Human-labelled: **grounding** (each claim supported by its cited source), **recall and relevance** (recall@k only when ground truth and k are defined) and **abstention** (no source, ambiguous identity or unresolved conflict → the system withholds or asks).
 
-Never invent a count, rate, threshold or sample size; write "to establish". A model used as judge must be checked against human labels before its score counts. Why: an uncalibrated judge measures its own taste.
+Never invent a count, rate, threshold or sample size; write "to establish". Test retrieval and generation separately: first whether the right item was retrieved, then whether the answer used it faithfully. When a multi-turn answer is wrong, ask the same question fresh in a new conversation: if it fails there too, the fault is retrieval or knowledge; if it passes, the fault is conversational memory. Why: the two parts fail independently, and fixing generation can't repair a retriever that never found the item. A model used as judge must be checked against human labels before its score counts. Why: an uncalibrated judge measures its own taste.
 
 ## 6. Make the call
 
