@@ -1,40 +1,38 @@
 # Decision record
 
-Use this template for material product decisions. For small reversible decisions, shorten it without losing the rationale.
+For FULL reviews. Keep it under 500 words. Write "unknown" or "to establish" in any slot the user's material doesn't fill; never invent a value.
 
-## Decision
-- Decision to make:
+**Call: Build / Test / Defer / Stop — confidence High / Medium / Low.** One sentence why.
+
+## Problem
+- [who] struggles to [goal] when [context], so [consequence].
 - Decision owner:
-- Affected people and context:
-- Problem and consequence:
-- Scope and constraints:
+- Constraints (policy, law, safety, consent, deadline):
 
 ## Evidence
-| Observation or claim | Source / scope | Evidence, inference, assumption or unknown |
+| Claim | Source | Observed / Inferred / Assumed / Unknown |
 | --- | --- | --- |
 
-Most consequential assumption:
+Riskiest assumption (if false, the proposal is worthless):
 
 ## Options
-| Option | Customer and business value | Cost, risk and attention | Evidence and trade-off |
-| --- | --- | --- | --- |
-| Current state / do nothing | | | |
-| Proposed solution | | | |
-| Alternative | | | |
+| Option | Customer outcome | Business outcome | Attention cost | Build and running cost | Reversible? |
+| --- | --- | --- | --- | --- | --- |
+| Do nothing | | | | | |
+| Proposal | | | | | |
+| Different option | | | | | |
 
-## Recommendation
-- Disposition: build / test / defer / stop
-- Reason and strongest counterargument:
-- Confidence and why:
-- What would change the decision:
+Deciding trade-off:
 
-## Next action
-- Smallest useful step:
-- Owner / checkpoint:
-- Customer outcome:
-- Business outcome:
-- Guardrails:
-- Proceed / iterate / stop criteria:
-- Open questions:
+## Call
+- Why, in terms of the evidence bins:
+- Strongest argument against:
+- What would change it:
 
-If unavailable, mark baselines, targets or owners as unknown rather than inventing them.
+## Next step
+- Step (rung on the evidence ladder):
+- Owner / decide by:
+- Proceed if:
+- Stop if:
+- Guardrail:
+- Build only: verify it works / check it helped

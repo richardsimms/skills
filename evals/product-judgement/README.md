@@ -1,6 +1,6 @@
 # Product judgement evaluation
 
-Status: **not run**. These cases define a proposed evaluation, not measured performance.
+Status: **exploratory run only** (see [results-2026-11-30.md](results-2026-11-30.md)). Not yet validated.
 
 Run each prompt twice: once with the skill available and once without it. Keep model, settings, tools and input context constant; use independent sessions. For activation cases, allow automatic skill selection where the runtime supports it and record whether it actually activated. For quality cases, explicitly load the skill for the treatment. Repeat each condition at least three times before making a validation claim.
 

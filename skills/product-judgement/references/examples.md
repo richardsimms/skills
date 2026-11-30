@@ -1,37 +1,43 @@
 # Worked examples
 
-These examples are synthetic, not reports of real experiments.
+Synthetic cases showing the step 5 tree. Not reports of real experiments. They deliberately differ from the cases in `evals/`, so the evaluation measures the process, not memorised answers.
 
-## Proactive AI assistant
+## Pop-up tips on every app open
 
-**Request:** Add a chatbot that opens automatically whenever a returning customer visits a shopping homepage.
+**Request:** The head of growth wants a tips carousel to show each time the app opens. No research or usage data.
 
-**Evidence:** Customers primarily return to browse; no evidence yet establishes that automatic opening improves discovery.
+- Problem: users struggle to [unknown] → the problem is not Observed.
+- Head of growth asking: Assumed demand.
+- Options: do nothing · carousel on every open · tips shown once, beside the feature they explain.
+- Tree: no hard constraint → problem not Observed → **Test** the problem. Confidence Low.
+- Next step (rung 1–2): read support contacts and feature-usage data for what users fail to discover. Guardrail: time to first action after opening, and dismissals. Thresholds: to establish.
 
-**Options:** Keep the existing browsing experience; add a contextual assistant entry point; automatically open a chat.
+## Payouts without an ID check
 
-**Trade-off:** Proactive chat may reveal useful intent but interrupts a familiar task and consumes attention.
+**Request:** Skip identity checks on payouts to speed them up; regulation requires the check.
 
-**Recommendation:** Test the contextual entry point against the current experience. Low confidence in automatic opening because the customer need and incremental value are unproven. Measure successful discovery and conversion; monitor interruptions, abandonment and accessibility. Establish baselines and thresholds before the experiment. Consider automatic opening only if evidence supports a high-value context.
+- Tree: hard constraint blocks the proposal → **Stop** skipping the check.
+- Best option within the constraint: start the check earlier, at signup, so payout day has nothing left to verify. Measure time to payout and failed checks.
 
-## Replacing a manual process
+## Receipt download with real demand
 
-**Request:** Automate all customer refund approvals.
+**Request:** Support handled 60 requests last month for a PDF receipt; customers have no way to get one themselves; the billing data exists. Receipt download, or a full billing portal?
 
-**Evidence:** Refund delays are reported; the distribution of routine versus exceptional cases and applicable policy constraints are unknown.
+- Problem and riskiest assumption (a download gives them their receipt) both Observed.
+- Portal: solves problems nobody reported, at many times the cost.
+- Tree: **Build** the download. Confidence High.
+- Verify it works: correct amounts, only the account owner's receipts, keyboard accessible. Check it helped: receipt requests to support fall (baseline: last month's 60).
 
-**Options:** Retain manual approval; simplify manual review; assist reviewers; automate low-risk eligible cases after policy validation.
+## Recommendations with mixed results
 
-**Recommendation:** Test assistance on routine cases first. Confirm authority, reversibility and exception handling before enabling automated approvals. Measure time to resolution and erroneous approvals, not automation volume alone.
+**Request:** A recommendations pilot raised product clicks, but returns went up. Cause unknown. The product lead wants it on for everyone this week.
 
-## Known, bounded problem
+- Clicks: Observed activity. Returns up: Observed. Recommendations caused the returns: Inferred at most.
+- Tree: riskiest assumption (recommendations help people buy things they keep) not Observed, harm not proven → **Test**. Confidence Low.
+- Safe "this week": keep the pilot at its size with a holdout, look at which recommended items get returned, stop if returns stay above the holdout.
 
-**Request:** Add a clearly labelled export action for customers who currently cannot obtain their own transaction history. Support records establish demand and the data already exists.
+## Not this skill
 
-**Recommendation:** Build a scoped export if authorised and applicable privacy/security requirements are met. Avoid a broad reporting suite. Verify correctness, accessibility, authorisation and usability; evaluate self-service completion and support demand after release.
+**Request:** Rename "Submit" to "Send" on an approved form, as the brief says.
 
-## Non-trigger
-
-**Request:** Fix a typo in an approved button label.
-
-Do the requested implementation. Do not require discovery, alternative comparisons or a decision record unless a consequential product issue is apparent.
+Already decided, a copy change → skip the skill and do it.
