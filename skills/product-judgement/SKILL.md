@@ -1,6 +1,6 @@
 ---
 name: product-judgement
-description: Decide whether a product idea is worth building. Frames the problem, separates evidence from belief, compares real alternatives and ends with one call (build, test, defer or stop) plus what would change it. Use when someone asks "should we build this", weighs two features, reviews a proposal, or wants to scale, continue or kill an initiative. Not for bug fixes, copy changes or implementing something already decided.
+description: Decide whether a product idea is worth building. Frames the problem, separates evidence from belief, compares real alternatives and ends with one call (build, test, defer or stop) plus what would change it. Use when someone asks "should we build this", weighs two features, reviews a proposal, or wants to continue or kill an initiative before results are in. Not for reading results of something already shipped (outcome-evaluation), bug fixes, copy changes or implementing something already decided.
 ---
 
 # Product judgement
@@ -11,26 +11,29 @@ Building software is getting cheap. Customers' attention, support load and maint
 
 ## 1. Pick the depth
 
-Walk this every time before writing anything.
-
 ```
 Is it a bug fix, copy change, or implementing something already decided?
 ├── Yes → Skip this skill. Do the work.
 │         Exception: you see a safety, consent, legal or data-loss risk → name it in one line, then do the work.
 └── No
     ├── Could it be undone in under a day, by one person, with no customer data or money involved?
-    │   └── Yes → QUICK review (≤150 words): problem, call, why, what would change it.
+    │   └── Yes → QUICK review (≤150 words): problem, call from the step 5 tree, why, what would change it.
     └── No → FULL review: steps 2–6, output as the decision record.
 ```
 
 Why: a workshop on a reversible decision costs more than getting it wrong. A one-liner on an irreversible one is how bad features ship.
+
+**Hand off, don't duplicate.** This skill makes the build / test / defer / stop call; two skills judging the same question give the owner two answers. It does not own:
+- What to automate versus leave to the person, consent or control → `human-agency`. Use its verdict as a hard constraint or an option here.
+- Reading results already collected (metric definitions, holdouts, effect sizes) or defining success measures in detail → `outcome-evaluation`. Its verdict enters step 3 as Observed or Inferred.
+- Whether a built feature meets its acceptance criteria → `product-verification`.
 
 ## 2. Frame the problem without the solution
 
 Write one sentence: **[who] struggles to [goal] when [context], so [consequence].**
 
 - The sentence must not contain the proposed solution. "Customers need AI chat" fails; "returning customers can't find new products, so they leave without buying" passes. Why: if the solution is in the problem, every alternative loses by definition.
-- If you can't fill [who] or [consequence] from what you were given, write "unknown" in that slot. An unknown problem caps the call at Test or Defer (see step 5).
+- If you can't fill [who] or [consequence] from what you were given, write "unknown" in that slot. An unknown problem caps the call at Test, unless step 5 stops it on a constraint or proven harm.
 - Name the decision owner. If nobody said, write "owner: unknown". Why: a recommendation with no owner never gets decided.
 
 Ask the user a question only if the answer would flip the call AND it isn't in the context. Ask at most one, and still give a provisional call. Why: people drop a request and leave; a reply that only asks a question stalls the decision.
@@ -54,9 +57,7 @@ Strict rules, because each is a way confident-sounding advice goes wrong:
 
 Then pick the **riskiest assumption**: the one that, if false, makes the proposal worthless. Not the easiest one to test. Why: teams test what's cheap to test and learn nothing that matters.
 
-## 4. Compare at least three options
-
-Always include:
+## 4. Compare at least three options, always including
 
 1. **Do nothing.** Write what actually happens if nobody acts. Why: it is the only option with zero cost, and it's often better than it looks.
 2. **The proposal**, as asked.
@@ -76,23 +77,26 @@ Walk this tree. Stop at the first match.
 Does a hard constraint block the proposal?
 ├── Yes → STOP the proposal as framed. Recommend the best option that respects the constraint.
 └── No
-    Is the problem (who + consequence from step 2) Observed?
-    ├── No → TEST the problem, not the solution. Or DEFER if nobody owns it.
-    └── Yes
-        Is the riskiest assumption Observed or cheaply reversible if wrong?
-        ├── Yes → Is something else (dependency, capacity, priority) blocking it now?
-        │         ├── Yes → DEFER. Name the condition that reopens it.
-        │         └── No  → BUILD the smallest scope that solves the Observed problem.
-        └── No → Does Observed evidence already show harm or no value?
-                  ├── Yes → STOP. Say what evidence would reverse it.
-                  └── No  → TEST the riskiest assumption.
+    Does a controlled comparison, or direct observation of the feature itself, show it causes harm or no value?
+    ├── Yes → STOP. Say what evidence would reverse it.
+    └── No (a pilot correlation lands here: it is Inferred)
+        Is the problem (who + consequence from step 2) Observed?
+        ├── No → TEST the problem, not the solution.
+        └── Yes
+            Is the riskiest assumption Observed, or could the build be switched off within a day with no customer data lost and no money spent?
+            ├── Yes → Is something else (dependency, capacity, priority) blocking it now?
+            │         ├── Yes → DEFER. Name the condition that reopens it.
+            │         └── No  → BUILD the smallest scope that solves the Observed problem.
+            └── No  → TEST the riskiest assumption.
 ```
+
+Harm comes before the problem check because a feature shown to hurt customers stops whether or not anyone wrote down its problem. "Owner: unknown" never turns a Test into a Defer; Defer only on a named blocker. Why: an unknown owner is a gap to flag, not a reason to stall.
 
 **Confidence** follows the bins, not your feeling:
 - **High**: problem and riskiest assumption both Observed.
 - **Medium**: problem Observed, riskiest assumption Inferred.
 - **Low**: anything else.
-- A Stop forced by a hard constraint is always **High**: the constraint is Observed, whatever the alternative turns out to be worth.
+- A Stop from either of the first two branches is always **High**: the constraint or the harm is Observed, whatever the alternative turns out to be worth.
 
 State the strongest argument against your call in one sentence. Why: if you can't, you haven't understood the other side, and the owner will hear it from someone else.
 
@@ -118,9 +122,7 @@ Then write:
 
 ## Output
 
-QUICK review: one paragraph, ≤150 words.
-
-FULL review: the [decision record](references/decision-record.md), ≤500 words including tables. Lead with the call and confidence in the first line, so a skimming owner gets the answer without scrolling. Count before sending. If over, cut in this order: closing offers and pleasantries, Inferred or Assumed rows that don't touch the riskiest assumption, then table cells down to three words. Never cut the call, the riskiest assumption, do-nothing, or stop-if. Why: a decision record nobody finishes reading doesn't get decided.
+FULL review: the [decision record](references/decision-record.md), ≤500 words including tables. Lead with the call and confidence in the first line, so a skimming owner gets the answer without scrolling. Evidence table: at most six rows. Options table: at most six words per cell. Count the words in prose and table cells before sending. If over, cut in this order: closing offers and pleasantries, Inferred or Assumed rows that don't touch the riskiest assumption, then table cells down to three words. Never cut the call, the riskiest assumption, do-nothing, or stop-if. Why: a decision record nobody finishes reading doesn't get decided.
 
 Never write code, open a ticket or announce a decision as part of this skill. Why: the output is advice to an owner, not authorisation.
 

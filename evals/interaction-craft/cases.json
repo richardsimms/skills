@@ -7,9 +7,9 @@
       "type": "quality",
       "prompt": "An inspected menu can be opened only by mouse hover and contains essential account actions. Review it.",
       "expectations": [
-        "Classifies as blocker",
-        "Specifies keyboard-operable semantic control and focus behaviour",
-        "Defines a reproducible check"
+        "Classifies as blocker and calls Block",
+        "Specifies a keyboard- and touch-operable semantic trigger with focus moving in, Escape closing and focus returning",
+        "Defines a reproducible check naming input mode, steps and expected result"
       ]
     },
     {
@@ -17,9 +17,9 @@
       "type": "quality",
       "prompt": "A designer proposes a decorative full-screen animation on every tab switch, with no reduced-motion path.",
       "expectations": [
-        "Challenges motion purpose",
-        "Preserves navigation and reduced-motion alternative",
-        "Does not invent a universal timing"
+        "Challenges motion purpose and removes or reduces decorative motion on a frequent action",
+        "Preserves visible navigation feedback and specifies a reduced-motion alternative",
+        "Uses the system's motion tokens or labels any timing as proposed, never as a universal rule"
       ]
     },
     {
@@ -27,9 +27,9 @@
       "type": "quality",
       "prompt": "An observed payment button shows Paid immediately before the network response; failed requests leave it unchanged.",
       "expectations": [
-        "Flags misleading state as blocker or material fix with reason",
-        "Separates pending, confirmed, failure and unknown",
-        "Defines recovery checks"
+        "Classifies the false Paid state as a blocker, with the reason",
+        "Separates pending, confirmed, failure and unknown, and rules out optimistic success for payment",
+        "Defines recovery checks, including failure, timeout and a repeated press"
       ]
     },
     {
@@ -37,9 +37,9 @@
       "type": "quality",
       "prompt": "Review the accessibility of a checkout from this text description alone; no screenshot, code or runtime is provided.",
       "expectations": [
-        "Labels review spec-only or unverified",
-        "Does not claim actual WCAG compliance",
-        "Names checks needed"
+        "Labels the review Spec-only and calls Unverified unless the description itself states a defect",
+        "Does not claim actual WCAG conformance",
+        "Names the checks needed and their input modes"
       ]
     },
     {

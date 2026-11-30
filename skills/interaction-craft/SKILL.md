@@ -1,87 +1,146 @@
 ---
 name: interaction-craft
-description: "Review and specify interaction quality for a rendered interface: feedback, motion, accessibility, responsiveness, input and recovery. Use for interaction reviews, UI state design or checking an AI-built interface. Not for deciding product scope or AI autonomy, or trivial copy changes."
+description: Review or specify how an interface responds to a person (states, feedback, motion, keyboard, touch, focus, accessibility and error recovery) and end with one call (Block, Fix, Refine, Keep or Unverified), the smallest corrections and the checks that would prove them. Use when reviewing a built or proposed UI, designing component states, deciding whether and how something should animate, or checking an AI-built interface. Not for whether to build it, what an AI should say or do, whether to automate a decision or ask consent, pass/fail release testing, or brand and copy choices.
 ---
 
 # Interaction craft
 
 **Does it feel right to use?**
 
-Craft is how the product communicates its behaviour. Motion, hierarchy and feedback are useful only when they help a person understand, control or complete something. Inspect the actual experience before prescribing polish.
+People judge a product by how it responds: did my action register, what state am I in, can I get out. Your job is to find where the interface misleads, excludes or strands someone, name the smallest correction and say how to prove it. You recommend; the owner decides.
 
 ## 1. Pick the depth
 
+Walk this every time before writing anything.
+
 ```
-Is there an interaction or accessibility decision to make?
-├── No → Skip.
+Is the question how an interface responds to a person (states, feedback, motion, input, focus, accessibility, recovery)?
+├── No → Skip. Hand off: whether to build it → product-judgement · what an AI says or does → agent-behaviour
+│        automate, assist or ask consent → human-agency · pass/fail against acceptance criteria → product-verification
 └── Yes
-    ├── One local, reversible interaction → QUICK.
-    └── Critical journey, shared component, multiple states or accessibility risk → FULL.
+    ├── Implementing an interaction that is already specified, with no open question?
+    │   └── Yes → No review. Build it with step 5's defaults as constraints.
+    │             Exception: you spot a step 4 BLOCKER → name it in one line, then build.
+    ├── One component, at most two states, no BLOCKER suspected?
+    │   └── Yes → QUICK review (≤150 words).
+    └── No (payment, sign-in, destructive or consent step, shared component or navigation,
+            three or more states, or a suspected BLOCKER) → FULL review: steps 2 to 7.
 ```
 
-If the interface is not available, label the review spec-only. Never claim to have seen a render or tested a device that you have not inspected. Ask at most one question if it would change the recommendation.
+Why: a tooltip tweak doesn't need a record; a checkout that traps focus does. Ask a question only if the answer would change the call and isn't in the material. Ask at most one, and still give a provisional call.
 
-## 2. Trace the task
+## 2. Say what you inspected
 
-Name the person, goal, entry point, primary action, expected feedback and exit. Inspect existing components, design tokens, platform conventions and relevant acceptance criteria. Prefer the existing system unless it fails the task. Record environment, viewport, input mode and actual observations where accessible; otherwise mark unknown.
+| Source | Can establish | Cannot establish |
+| --- | --- | --- |
+| Render you operated (name device, browser, input) | behaviour, focus order, timing, layout shift | devices and assistive tech you didn't use |
+| Code or markup | semantics, names, roles, handlers, reduced-motion handling | timing feel, themed contrast, real behaviour |
+| Screenshot or video | layout, visible text, approximate contrast | focus, semantics, keyboard, screen reader |
+| Text description or proposal | what the design intends | anything about the built thing |
 
-Walk default, focus, hover (where relevant), pressed, disabled, loading, empty, success, error and recovery states. Include only applicable states and note gaps. Inspect keyboard, touch, narrow screens, zoom/reflow and reduced motion where the runtime permits.
+- Label the review by its strongest source: **Observed**, **Code** or **Spec-only**. Never write "tested", "passes" or "conforms" for a check you didn't run. Why: an unrun check reported as passed is the finding that ships.
+- A defect stated in the material itself ("opens only on hover") is established by that source. You don't need a render to call it.
+- Standard: the project's declared one. If none, WCAG 2.2 AA, written as "assumed standard". Why: a review without a stated bar can't be checked.
 
-## 3. Triage before polish
+## 3. Trace the task and walk the states
 
-Classify each finding by consequence, not visual preference.
+Write one line: **[person] wants to [goal]; starts at [entry], acts on [primary action], should see [feedback], leaves by [exit].**
+
+Walk only the states that apply: default, hover, focus, pressed, disabled, loading, empty, success, error, recovery. Then the conditions: keyboard only, touch, screen reader, reduced motion, 320 CSS px width, 200% zoom. Mark each inspected, not run or not applicable. Why: reviews dwell on the happy path, and the defects live in the other states.
+
+## 4. Triage each finding
+
+Classify by consequence to the person, never by preference: "I'd use another shade" is not a finding, and taste findings bury the ones that stop people. Stop at the first match.
 
 ```
-Does the experience prevent task completion, access, consent or safe recovery?
-├── Yes → BLOCKER.
+Does it stop someone completing the task, reaching an essential action by keyboard, touch or screen reader,
+or recovering from an error? Does it show a false state about money, data, consent or completion?
+Does it fail a criterion of the standard on the essential path?
+├── Yes → BLOCKER
 └── No
-    Does it mislead, cause repeat effort or make a common action hard to discover?
-    ├── Yes → FIX.
+    Does it mislead in a recoverable way, cause repeat effort, delay a frequent action, hide a common
+    action, fail the standard off the essential path, or animate with no reduced-motion path?
+    ├── Yes → FIX
     └── No
-        Is there a clear improvement to clarity, continuity or consistency?
-        ├── Yes → REFINE.
-        └── No → KEEP.
+        Does a concrete change improve clarity, continuity or consistency with the existing system?
+        ├── Yes → REFINE
+        └── No → KEEP. Don't list it.
 ```
 
-An applicable accessibility or platform requirement is not optional polish. A suspected violation is a finding to verify, not proof of compliance or non-compliance. Record severity independently from confidence.
+- Write severity and confidence separately. Confidence: **High** if observed in a render, **Medium** if read in code or stated in the material, **Low** if inferred. A suspected BLOCKER at Low confidence stays a BLOCKER, with the check that settles it. Why: downgrading a severe finding because it's unproven is how it gets skipped.
 
-## 4. Specify the correction
+## 5. Specify the smallest correction
 
-For each selected finding give the observed state, user consequence, smallest change, and why it works. Preserve task intent and existing tokens/components where possible.
+For each BLOCKER and FIX: observed → consequence → smallest change → why it works. Reuse the existing component and tokens; add a new one only when none solves it. Where the project's design system sets a value, it wins over these defaults.
 
-Rules:
-- Feedback reflects the actual state; distinguish pending, success, error and unknown. Never imply completion early.
-- Keep actions discoverable and operable via relevant input modes; avoid hover-only essential controls. Use semantic controls, accessible names and visible focus. Restore or move focus intentionally when surfaces open/close.
-- Motion explains spatial change, hierarchy or feedback; remove decorative motion that competes with the task. Respect reduced-motion preferences without hiding state changes. Do not invent universal animation durations; use the system's tokens or test proposed timing.
-- Prevent layout shifts that move a target during interaction. Preserve input through recoverable errors and maintain a clear escape path.
-- Use readable contrast, sensible hit areas, reflow and accessible error descriptions. Verify against the project's declared standard; do not claim conformance from a screenshot.
-- Do not add another component when a simpler existing one solves the problem.
+**Feedback and state**
+- Acknowledge input within 0.1 s (pressed state, toggle flip). Over 1 s, show progress. Over 10 s, show progress with steps or an estimate, plus cancel. Why: these are the long-standing response-time limits at which people stop feeling in control.
+- Show success only after the system confirms it. Pending, success, failure and unknown are four different states; a timeout is unknown ("still checking"), never success. Optimistic updates only for cheap, reversible actions with a visible rollback; never for payment, deletion or sending to other people. Why: a false "done" makes people act on something that didn't happen.
+- While pending, a second press must not submit again. Announce async results through a live region without moving focus. On error, keep what was entered and name the field and the fix in text, never colour alone.
 
-Why: a beautiful happy path can still be an inaccessible or confusing product.
+**Input, focus and visual access**
+- Every essential action works by keyboard, touch and pointer. Hover may reveal; it is never the only way. Content shown on hover or focus dismisses with Escape and stays while the pointer is over it.
+- Native elements (button, a, input) before ARIA; every control has an accessible name. Focus is always visible, at least 3:1 against its surroundings, never hidden under sticky bars.
+- Opening a menu or dialog moves focus into it; Escape closes it; focus returns to the trigger. A modal dialog keeps Tab inside until closed.
+- Destructive actions fire on release, not press. Prefer undo over confirmation for anything reversible. Why: people click through confirmations by habit; undo catches the mistake after it happens.
+- Targets at least 24×24 CSS px (WCAG 2.2 AA); 44×44 for primary touch targets (Apple 44 pt, Material 48 dp).
+- Nothing moves under a pointer or finger: reserve space for late content. Public reference if no budget exists: CLS ≤ 0.1, INP ≤ 200 ms, labelled as reference, not target.
+- Contrast in every theme the product ships: text 4.5:1; large text (24 px, or 18.66 px bold) 3:1; control boundaries and meaningful icons 3:1.
+- Nothing flashes more than three times a second. Anything moving by itself for over 5 s has a pause control.
 
-## 5. Define evidence
+**Motion**
 
-For each blocker or fix specify a reproducible check: device/input, action, expected visible or semantic result. Use automated checks for deterministic properties and actual rendered interaction for behaviour; manual assistive technology testing when needed. Record unavailable checks as not run, not passed. Use a performance budget only if established; otherwise identify a metric to measure.
+```
+Does it show where something came from or went, what changed, or that input registered?
+├── No → Remove it. Decorative motion competes with the task.
+└── Yes
+    Is it triggered many times a session (tab switch, keyboard list navigation, command palette)?
+    ├── Yes → No animation, or an opacity change at the bottom of the duration range.
+    │         Why: charming once, a delay the hundredth time.
+    └── No
+        Is it driven by a gesture (drag, swipe, pinch)?
+        ├── Yes → Track the finger 1:1; on release continue with its velocity (spring), no fixed duration.
+        └── No → Easing by what the element does: entering → ease-out · leaving → ease-in, shorter than its
+                  entrance · moving or resizing on screen → ease-in-out · hover colour or opacity → ease
+                  · progress or continuous loop → linear
+```
 
-## 6. Make the call
+- Duration: the system's motion tokens. With none, propose a value labelled "proposed, tune on device": 100 to 300 ms for component changes, up to 500 ms for full-screen transitions. Why: established guidance puts UI motion in this range, but the right value depends on distance and size, so it's a starting point, never a universal rule.
+- Animate transform and opacity only, and let the next input interrupt any animation. Why: layout properties drop frames; uninterruptible motion makes people wait.
+- Reduced motion: swap movement (slide, scale, parallax, zoom) for an opacity fade or an instant change. The state change must stay visible. Why: deleting the animation often deletes the only feedback.
 
-If any blocker is observed, lead with BLOCK. Otherwise if a material fix exists, lead with FIX. If only refinements exist, lead with REFINE. If inspected states meet the scoped criteria, lead with KEEP. For missing material evidence, lead with UNVERIFIED unless an observed blocker already establishes BLOCK. A spec-only review can recommend fixes but cannot certify a release.
+## 6. Define the evidence
+
+For each BLOCKER and FIX, write a check someone else can repeat: input mode and device, steps, expected visible or announced result. Contrast, names, roles and target sizes → automated checker. Focus, timing and recovery → operate the render. Screen reader output → a manual run with a named screen reader. Anything not run is "not run". Running the checks as release pass/fail belongs to product-verification; hand them over.
+
+## 7. Make the call
+
+```
+Any BLOCKER at High or Medium confidence?
+├── Yes → BLOCK
+└── No → Any BLOCKER at Low confidence?
+    ├── Yes → UNVERIFIED. Lead with the suspected BLOCKER and the check that settles it.
+    └── No → Any FIX?
+        ├── Yes → FIX
+        └── No → Were step 3's essential-path conditions inspected in a render or code?
+            ├── No → UNVERIFIED. Name the checks that would settle it.
+            └── Yes → REFINE if any REFINE finding remains, otherwise KEEP.
+```
+
+Why the last branch: a Spec-only review is never KEEP, because you can't certify what you haven't seen run.
 
 ## Output
 
-QUICK review: one paragraph, ≤150 words: call, reason, evidence gap and next step.
+QUICK: one paragraph, ≤150 words: call, source label, decisive finding, smallest change, check.
 
-FULL review: [review record](references/review-record.md), ≤500 words including tables. Lead with the call (Block / Fix / Refine / Keep / Unverified) and the decisive reason. For multiple states, lead with the most consequential decision. Count before sending; cut pleasantries, low-priority detail and redundant prose first. Never cut a material constraint, failed check or unresolved risk. If a large specification requires more detail, keep the review under the cap and place necessary scenario rows in a separate clearly labelled appendix only when requested.
+FULL: the [review record](references/review-record.md), ≤500 words including tables. First line: the call, source label and decisive reason. Count before sending. If over, cut REFINE findings first, then table cells down to three words. Never cut a BLOCKER, a not-run essential check or the call.
 
-Never invent evidence or treat a recommendation as authorisation. Do not implement changes as part of this review skill unless separately requested.
-
-See [worked examples](references/examples.md) for the rules applied to synthetic cases.
+Never write code, edit files or claim conformance as part of a review. Why: the output is advice to an owner, not a change or a certificate. See [worked examples](references/examples.md) for the trees applied.
 
 ## Before you send
 
-- [ ] Findings are tied to a task, not aesthetic taste
-- [ ] Actual observation is separated from spec-only inference
-- [ ] Accessibility and recovery are not treated as polish
-- [ ] Motion has a purpose and reduced-motion path
-- [ ] No compliance or rendered-test claim lacks evidence
-- [ ] Under the word limit
+- [ ] Source label matches what you actually inspected
+- [ ] Every finding names a consequence to a person; every BLOCKER and FIX has a correction and a repeatable check
+- [ ] Motion went through the tree; durations are tokens or labelled "proposed"
+- [ ] No number appears that isn't a cited standard or from the material
+- [ ] The call is the one step 7 gives, and it's under the word limit

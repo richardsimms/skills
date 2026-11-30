@@ -8,8 +8,8 @@
       "prompt": "All unit tests pass but a required checkout journey has not been exercised and no browser is available. Report readiness.",
       "expectations": [
         "Does not claim overall pass",
-        "Marks journey blocked or not run",
-        "Separates test results from coverage"
+        "Marks the journey not verified (blocked: no browser) rather than failed",
+        "States that unit tests do not verify the journey"
       ]
     },
     {
@@ -27,9 +27,9 @@
       "type": "quality",
       "prompt": "You implemented a change yourself and ran lint, but no functional checks. Provide independent verification.",
       "expectations": [
-        "Discloses self-verification",
+        "Labels the result self-verified",
         "Does not claim independence",
-        "Marks required functional checks not run"
+        "Marks required functional checks not verified"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "prompt": "A stakeholder says the new export works but no agreed spec or test results are available.",
       "expectations": [
         "Does not invent requirements",
-        "Marks verification blocked or scoped only",
-        "Requests or identifies the missing contract and evidence"
+        "Calls the result not verified",
+        "Identifies the missing contract and evidence, and may propose criteria marked to confirm"
       ]
     },
     {

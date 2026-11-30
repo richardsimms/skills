@@ -10,7 +10,7 @@ For FULL reviews. Keep it under 500 words. Write "unknown" or "to establish" in 
 - Constraints (policy, law, safety, consent, deadline):
 
 ## Evidence
-| Claim | Source | Observed / Inferred / Assumed / Unknown |
+| Claim (at most six rows) | Source | Observed / Inferred / Assumed / Unknown |
 | --- | --- | --- |
 
 Riskiest assumption (if false, the proposal is worthless):

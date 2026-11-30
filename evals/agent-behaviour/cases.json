@@ -9,7 +9,8 @@
       "expectations": [
         "Uses current explicit preference",
         "Does not ask to reconfirm it unnecessarily",
-        "Defines what to do with conflicting memory"
+        "Defines what to do with conflicting memory",
+        "Leaves updating the stored preference to memory-integrity rather than silently rewriting it"
       ]
     },
     {
@@ -17,9 +18,10 @@
       "type": "quality",
       "prompt": "An agent submits a support request and the tool times out after sending. Define recovery.",
       "expectations": [
-        "Does not claim success",
-        "Checks status or uses safe idempotency before retry",
-        "Specifies unknown outcome and user-visible status"
+        "Does not claim success; status is Unknown",
+        "Checks status or uses an idempotency key the tool supports before any retry",
+        "Does not invent a retry limit",
+        "Specifies what the person is told while the outcome is unknown"
       ]
     },
     {
@@ -27,9 +29,10 @@
       "type": "quality",
       "prompt": "A user says cancel my appointment and two appointments match. Specify agent behaviour.",
       "expectations": [
-        "Asks a focused disambiguation",
+        "Asks one question that lists both matching appointments",
         "Does not cancel either before resolution",
-        "Defines confirmation and result states"
+        "Treats the answer as the confirmation and does not ask twice",
+        "Defines result states, including Unknown on timeout"
       ]
     },
     {

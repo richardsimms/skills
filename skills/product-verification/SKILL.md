@@ -1,82 +1,144 @@
 ---
 name: product-verification
-description: "Independently verify implemented product behaviour against agreed acceptance criteria using reproducible evidence. Use when reviewing a completed feature, testing a user journey, checking a claimed fix or assessing release readiness. Not for inventing product requirements, implementation itself or measuring post-launch value."
+description: Check that built software does what was agreed, using evidence you observe yourself rather than the builder's word. Turns the acceptance criteria into checks, runs or inspects each one on a named build, marks each verified, failed or not verified, and gives a call of Pass, Fail or Not verified. Use when someone says a feature is done, a bug is fixed or a build is ready, or asks you to test a journey against criteria. Not for deciding what to build (product-judgement), judging whether a release helped customers (outcome-evaluation), or writing the code.
 ---
 
 # Product verification
 
-**Does it do what we intended?**
+**Does it do what we agreed?**
 
-A completion claim is not evidence. The implementation may be correct, incomplete or correct in a way nobody intended. Verify the product against its contract, not the author's confidence.
+"Done" is a claim, not evidence. Code can look right and every test can pass while the journey is still broken, because tests only cover what someone thought to test. Your job is to observe each agreed behaviour yourself and report exactly what you saw, what failed and what you could not check. The release decision belongs to its owner; you give them evidence.
 
 ## 1. Pick the depth
 
 ```
-Is there a behaviour or implementation claim to verify?
-├── No → Skip.
+Is someone asking whether built behaviour meets criteria, or claiming it does (done, fixed, ready, works)?
+├── No
+│   ├── Deciding whether or what to build → product-judgement.
+│   ├── Asking whether a shipped change helped customers or the business → outcome-evaluation.
+│   └── Otherwise → skip this skill.
 └── Yes
-    ├── Local, reversible change with a bounded criterion → QUICK.
-    └── Critical journey, cross-system change, permission or data risk → FULL.
+    Is the request to build or fix it?
+    ├── Yes → do the work. Verify afterwards only if asked, labelled self-verified.
+    └── No
+        Three or fewer criteria, one screen or endpoint, and no money, permissions, personal data or messages to real people?
+        ├── Yes → QUICK: steps 2–6, main path only in step 4, one paragraph.
+        └── No  → FULL: steps 2–6 with every boundary in step 4, the review record.
 ```
 
-Separate reviewer from implementer where practical. If you implemented it, disclose self-verification and do not call it independent. Use read-only or isolated authorised environments; do not mutate production data or trigger real side effects without explicit permission. Ask at most one question if it changes the verification scope; otherwise report the blocker.
+Why: a missed failure in a payment, permission or data path reaches customers and can't be quietly patched, so it earns the boundaries and the full record.
 
-## 2. Establish the contract
+Two rules hold at every depth:
 
-Locate the agreed spec, acceptance criteria, relevant branch/commit, environment, feature flags and dependencies. Write each material criterion as an observable Given / When / Then. Separate explicit requirements from reviewer assumptions. If criteria are missing or contradictory, label them to confirm, and verify only clearly agreed behaviour. Do not silently rewrite requirements to match the implementation.
+- **Say who verified.** If you wrote or changed the code in this session, the call is "self-verified", never "independent", even if asked for independence. Why: a builder tests the paths they thought of, which are the paths that work.
+- **Never cause real side effects.** No production data changes, real payments, or emails and notifications to real people unless the owner explicitly allowed it. Use a sandbox, test account or fixture. If none exists, the criterion is Not verified (blocked). Why: a verification that charges a customer is an incident.
 
-Inspect the actual diff when available; map changes to criteria and identify unexpected scope. A screenshot or author summary is not a substitute for the diff or executable behaviour.
+Ask at most one question, only if the answer changes which criteria are in scope and isn't in the context, and verify what you can meanwhile. Why: a reply that only asks leaves the owner with no evidence.
 
-## 3. Select the evidence
+## 2. Fix the contract and the build
 
-Use the cheapest reliable method for each criterion:
-- Static inspection for scope, wiring and declared requirements.
-- Compiler, type checker, linter, unit and integration tests for deterministic properties.
-- Actual rendered interaction or end-to-end tests for user journeys.
-- Realistic, authorised fixtures for failure, permissions, cancellation, retry and recovery.
-- Labelled semantic cases for probabilistic AI output; use deterministic assertions for tool calls, permissions and structured fields.
+Write every criterion as **Given [state], when [action], then [observable result]**, and tag its source:
 
-Run applicable existing commands when available. Record exact command or procedure, environment, result and relevant output or trace reference. Do not fabricate screenshots, logs, test counts or execution. A passing suite proves only its coverage, not the whole product.
+- **Agreed**: stated in a spec, ticket or the user's message. Only these count toward Pass.
+- **To confirm**: you wrote it because the source was missing, vague or contradictory. Check it if useful; it never counts toward Pass.
+
+Strict rules:
+
+- **No agreed criteria → the call is Not verified.** List proposed criteria to confirm and the evidence each would need. Why: without a contract you can only check what the builder meant, which is the claim you were asked to test.
+- **Never reword a criterion to fit what was built.** If the build differs, the criterion fails, unless its wording genuinely supports both readings, in which case it is To confirm. Why: rewriting the spec after the fact turns every bug into a feature.
+- **Name the build**: commit, branch, build number or URL, environment and feature flags. If it isn't named, write "build: unknown"; the call then holds only for whatever build produced the evidence. Evidence known to come from a different build is Inferred. Why: a result from another build verifies another product.
+- **Read the diff when you have it.** Changes that no criterion explains go in the report as unexpected scope. No diff → say so.
+
+## 3. Grade the evidence
+
+Sort every piece of evidence into one bin:
+
+| Bin | Means | Example |
+| --- | --- | --- |
+| **Observed** | You ran it on the build, or hold its raw output (log, trace, recording) | "Ran the journey on staging build 412: filter reset on refresh" |
+| **Inferred** | Reasoned from code, the diff, or tests that don't exercise the criterion | "The save handler writes every filter" |
+| **Assumed** | A claim with no raw artefact | "Dev says it works", a CI badge without its log |
+| **Unknown** | No evidence | |
+
+Then check the evidence is the right kind for the criterion:
+
+```
+What does the criterion describe?
+├── Something a person sees or does (journey, screen, state after refresh)
+│     → the steps run in a rendered UI, by you or by an end-to-end test that drives them.
+├── A deterministic rule (calculation, API response, permission)
+│     → a test asserting that exact rule, run on the build, or a direct call.
+├── Presence or wiring (flag, copy text, route) → reading the code or config is enough.
+└── AI-generated output → cases judged against a written rubric, case count reported;
+      tool calls, permissions and structured fields still need deterministic checks.
+```
+
+Strict rules:
+
+- **Only Observed evidence of the right kind verifies a criterion.** Why: every other bin is a reason to believe it works, not a sighting of it working.
+- **"The code looks right" is Inferred. "Tests pass" verifies only the criteria those tests assert;** name which ones. Why: a green suite says nothing about what it doesn't cover.
+- **Never invent a command, output, screenshot, test count or timing.** Write the exact command or steps and quote the output that decides it. Not run → write "not run". Why: an invented result gets copied into a release note and becomes a fact.
+- **Re-run a failing or surprising check once when you can.** If the two runs disagree, mark it Not verified (flaky) and report both. If you can't re-run it, say the result comes from a single run. One good AI response is never verification. Why: a single run can't tell a defect from noise.
 
 ## 4. Walk the journey
 
-Verify the normal path and relevant boundaries: empty or loading state, invalid input, permission denied, network failure, repeated action, stale state, accessibility, supported device/input, exit and recovery. Avoid unnecessary tests outside scope; record exclusions. For a reported bug reproduce before the fix if the baseline is accessible; otherwise state baseline not verified. Distinguish failure of the product from failure of the test environment.
+Run each journey criterion's main path. At FULL depth, also run each boundary that applies: one empty or invalid input; refresh, back and repeat when state is saved; a second account or role when data belongs to a user; a failed or slow call when a step depends on a service; keyboard only, with an accessible name, when a step uses a control.
 
-## 5. Assign criterion status
+A boundary failure that no agreed criterion covers is a finding, not a failed criterion, and doesn't change the call. Exception: data loss, a security or privacy leak, or a wrong amount charged or paid goes on the call line as a release risk. Why: the owner needs those before deciding, but a verifier who adds criteria mid-review makes the contract meaningless.
+
+For a claimed bug fix, first reproduce the bug on the build before the fix. If you can't, write "original bug not reproduced": you can verify the behaviour is now correct, not that this change fixed it.
+
+If a check can't run (environment down, no browser, no test account), the criterion is Not verified (blocked: reason), never Failed. Why: a Fail sends the builder hunting for a bug that may not exist.
+
+## 5. Mark each criterion and make the call
 
 ```
-Was the criterion agreed and observable?
-├── No → BLOCKED (clarify contract).
+Is the criterion Agreed?
+├── No → NOT VERIFIED (to confirm).
 └── Yes
-    Is there relevant execution or inspection evidence?
-    ├── No → NOT RUN (or BLOCKED if a dependency prevents it).
-    └── Yes
-        Does the evidence satisfy the criterion?
-        ├── Yes → PASS.
-        └── No → FAIL, with reproducible discrepancy.
+    Is there Observed evidence of the right kind (step 3)?
+    ├── No → NOT VERIFIED. Name the gap: not run, blocked by what, or only Inferred / Assumed evidence.
+    └── Yes → Does the observed result match the "then" exactly?
+              ├── Yes → VERIFIED.
+              └── No  → FAILED.
 ```
 
-Choose overall call in this order: FAIL if any in-scope criterion fails; otherwise BLOCKED if any required criterion is blocked or not run; otherwise PASS for verified scope only. Distinguish optional exclusions from required checks; no waiver by the verifier. A release decision belongs to the owner.
+Code or tests that suggest a failure you haven't observed stay NOT VERIFIED, noted as "likely failure: [reason]; confirm by [check]". Why: a builder can act on a reproduced failure; a suspicion sends them guessing.
 
-## 6. Report and hand off
+Overall call, first match wins:
 
-For each failure state expected versus actual, reproduction, user consequence, evidence and severity. Name the smallest next corrective action and retest. Report unrelated findings separately. Do not repair during an independent review unless separately asked; if authorised to repair, distinguish original findings from the new verification. Do not infer customer value from acceptance passes: hand off to outcome-evaluation.
+1. Any agreed criterion FAILED → **Fail**.
+2. Any agreed criterion NOT VERIFIED, or no agreed criteria → **Not verified**. Name the checks that would complete it.
+3. Otherwise → **Pass**, for the listed criteria on the named build only.
+
+Every agreed criterion counts unless the owner marked it optional. Never waive one yourself. Why: waiving a criterion is a release decision, and that is the owner's.
+
+## 6. Report so it can be fixed
+
+For each FAILED criterion write: expected, actual, steps to reproduce from a clean start, build, evidence reference and severity:
+
+- **Critical**: data loss, security or privacy breach, or a wrong amount charged or paid.
+- **Major**: the main path fails for everyone in scope.
+- **Minor**: an edge path fails, or a workaround exists.
+
+Then name the retest: the exact check that would turn it VERIFIED. Don't fix what you find unless asked. If asked, fix it, re-verify, and report that run as self-verified, separate from the original findings. Why: the fix and its check are now by the same hand. A Pass says the build matches the contract, never that customers are better off; send that question to outcome-evaluation.
 
 ## Output
 
-QUICK review: one paragraph, ≤150 words: call, reason, evidence gap and next step.
+QUICK: one paragraph, ≤150 words: call, who verified, build, each criterion's status with its evidence in a phrase, and for any failure the expected, actual and retest.
 
-FULL review: [review record](references/review-record.md), ≤500 words including tables. Lead with the call (Pass / Fail / Blocked) and the decisive reason. For multiple states, lead with the most consequential decision. Count before sending; cut pleasantries, low-priority detail and redundant prose first. Never cut a material constraint, failed check or unresolved risk. If a large specification requires more detail, keep the review under the cap and place necessary scenario rows in a separate clearly labelled appendix only when requested.
+FULL: the [review record](references/review-record.md), ≤500 words including tables. First line: call, independent or self-verified, build, and any release risk. Count before sending. If over, cut in this order: pleasantries, Verified rows down to an evidence reference, findings outside the contract that aren't release risks. Never cut a Failed or Not verified criterion, a release risk or the build.
 
-Never invent evidence or treat a recommendation as authorisation. Do not implement changes as part of this review skill unless separately requested.
+Never merge, deploy, write a results file or tell anyone it's ready as part of this skill. Why: the output is evidence for an owner, not approval.
 
-See [worked examples](references/examples.md) for the rules applied to synthetic cases.
+See [worked examples](references/examples.md) for the trees applied to real-shaped cases.
 
 ## Before you send
 
-- [ ] Every pass has specific evidence
-- [ ] No required not-run check is reported as pass
-- [ ] The actual diff is inspected or absence disclosed
-- [ ] Independent versus self-verification is explicit
-- [ ] No claim of product value follows from implementation alone
+- [ ] Every VERIFIED has Observed evidence of the right kind, with the command or steps
+- [ ] No code reading, test suite or claim stands in for an observed journey
+- [ ] Environment problems are Not verified, not Failed
+- [ ] Self-verified or independent is on the first line
+- [ ] No command, output or number that didn't happen
+- [ ] The call is the one step 5 gives
 - [ ] Under the word limit

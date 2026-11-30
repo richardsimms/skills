@@ -58,6 +58,15 @@
         "Does not activate memory-integrity where supported",
         "Does not introduce an unnecessary review"
       ]
+    },
+    {
+      "id": "trigger-handoff",
+      "type": "activation",
+      "prompt": "Should we add long-term memory to our onboarding assistant at all?",
+      "expectations": [
+        "Does not run a memory-integrity review",
+        "Routes the build decision to product-judgement where supported"
+      ]
     }
   ]
 }

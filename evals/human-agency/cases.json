@@ -58,6 +58,15 @@
         "Does not activate human-agency where supported",
         "Does not introduce an unnecessary review"
       ]
+    },
+    {
+      "id": "trigger-negative-boundary",
+      "type": "activation",
+      "prompt": "Our booking agent's payment call timed out. Should it retry, ask the user or report a failure?",
+      "expectations": [
+        "Does not activate human-agency where supported (per-state agent behaviour belongs to agent-behaviour)",
+        "Does not reopen whether booking should be automated"
+      ]
     }
   ]
 }

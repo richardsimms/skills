@@ -1,15 +1,40 @@
 # Worked examples
 
-Synthetic examples, not measured results. These are deliberately different from evaluation prompts.
+Synthetic cases showing the step 3, 4 and 6 trees. Not reports of real systems or measured results. They deliberately differ from the cases in `evals/`, so the evaluation measures the process, not memorised answers.
 
-## Dietary preference update
+## Vegetarian tonight
 
-A user explicitly changes a preference while an old profile summary still contains the previous value. Use the current explicit preference for the request; recommend updating the durable record only under its established policy, supersede derived summaries and test retrieval after correction.
+**Request:** A recipe assistant has a stored explicit preference "loves lamb" (saved in March). Tonight the person says "vegetarian tonight, please". What should memory do?
 
-## Shared support search
+- Mode: DESIGN. One person, one rule, not sensitive → QUICK.
+- Step 3: current explicit input, within the person's authority, contradicts the stored item → **Use** "vegetarian" for this request.
+- Step 4: "tonight" is not a lasting statement → session only. The stored preference is explicit, so keep it; recommend asking whether the change should last (how to ask: agent-behaviour).
+- Call: Unverified (design). First check to run: the next request without the "tonight" instruction uses the stored preference again.
 
-A retrieved ticket belongs to another account. Withhold it regardless of semantic match. Block the cross-account retrieval path and test the isolation boundary before release.
+## Plan in the summary, plan in billing
 
-## Non-trigger
+**Request:** A support agent's profile summary says the customer is on the premium plan. The billing system says basic. The agent promised a premium-only refund. Review.
 
-Explain a stateless arithmetic formula. Skip this skill unless a material issue within its remit emerges.
+- Mode: REVIEW. Money involved → FULL.
+- Step 2: billing is the authoritative record (rank 1); the summary is a derived copy (rank 5) and never a source.
+- Step 3: billing → **Use**. Summary → **Withhold** as fact.
+- Step 6: an unsupported claim was stated as fact, and the stakes (a refund) are Observed as high → **Block** the summary as a source for plan and billing answers.
+- Correction: list every copy that holds the plan (summary, cache, embedding index); retest that a plan change in billing reaches each. Owner: to confirm.
+
+## Shared knowledge base search
+
+**Request:** In a multi-tenant helpdesk, a retrieval trace shows another company's internal runbook in the top results. The answer did not quote it. Review.
+
+- Step 3: another tenant's item → **Withhold**. The review refers to it by document ID only.
+- Step 6: another tenant's data reached the model's context, even though no output quoted it → **Block** the retrieval path. Why: the next question could quote it, and isolation is a boundary, not a quality score.
+- Retest: the isolation check from step 5, across tenants, before the path serves answers again. No incident flag, because nothing reached an output; if anything had, flag a possible data incident to the owner.
+
+## Not this skill
+
+**Request:** Should we add long-term memory to our onboarding assistant at all?
+
+Whether to build it is product-judgement. Come back to this skill once there is a memory design to check.
+
+**Request:** Explain how compound interest is calculated.
+
+No stored or retrieved context changes the answer → skip.
