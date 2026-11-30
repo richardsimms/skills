@@ -6,7 +6,7 @@ The seven skills were checked against Lenny Rachitsky's newsletter and podcast a
 
 | Skill | Archive coverage | Verdict |
 | --- | --- | --- |
-| product-judgement | Strong | Supported, with one open challenge on reversibility |
+| product-judgement | Strong | Supported; reversibility test tightened |
 | outcome-evaluation | Strong | Supported; two rules added |
 | human-agency | Medium | Supported; one rule added |
 | memory-integrity | Thin (RAG only) | Supported; one rule added |
@@ -30,9 +30,9 @@ The seven skills were checked against Lenny Rachitsky's newsletter and podcast a
 - **memory-integrity:** test retrieval and generation separately, and tell a retrieval fault from a conversational memory fault by asking the same question fresh (Husain and Shankar).
 - **human-agency:** widen autonomy in steps, each step needing Observed results from the one before (Badam and Reganti).
 
-## Open challenge
+## Challenge resolved
 
-**Product-judgement's reversibility test may be too loose.** The tree builds an unproven idea if it "could be switched off within a day with no customer data lost and no money spent". Shreyas Doshi argues most doors that look two-way are one-way for a product team: every shipped feature adds maintenance and support work, and customers come to rely on it. Under that view, "can be switched off" is not the same as "cheap to undo". Tightening the test (for example, adding "and no customer workflow will depend on it") would send more ideas to Test, including the receipt-download example. Left for Richard to decide.
+**Product-judgement's reversibility test may be too loose.** The tree builds an unproven idea if it "could be switched off within a day with no customer data lost and no money spent". Shreyas Doshi argues most doors that look two-way are one-way for a product team: every shipped feature adds maintenance and support work, and customers come to rely on it. Under that view, "can be switched off" is not the same as "cheap to undo". **Resolved:** Richard chose to tighten it. The reversibility test now also requires that no customer workflow depends on the feature, and the receipt-download example now comes out as Test, not Build.
 
 ## Tension noted, no change
 

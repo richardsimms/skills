@@ -25,8 +25,8 @@ Synthetic cases showing the step 5 tree. Not reports of real experiments. They d
 
 - Problem Observed (60 requests, no self-serve route). Riskiest assumption (a download is what solves it) Inferred: requests name a solution but don't prove it.
 - Portal: solves problems nobody reported, at many times the cost.
-- Tree: no constraint, no harm, problem Observed, riskiest assumption Inferred but the download can be switched off within a day with no data lost, nothing blocking → **Build** the download. Confidence Medium.
-- Verify it works: correct amounts, only the account owner's receipts, keyboard accessible. Check it helped: receipt requests to support fall (baseline: last month's 60).
+- Tree: no constraint, no harm, problem Observed, riskiest assumption Inferred, and not cheap to undo because customers would come to rely on a download → **Test** the riskiest assumption. Confidence Low.
+- Smallest test: support sends a generated receipt link in reply to each request for a few weeks. If customers use it and don't come back asking for something else, the download is Observed as the fix → Build. If they ask for other billing details, the problem is wider than receipts.
 
 ## Recommendations with mixed results
 

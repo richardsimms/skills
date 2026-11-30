@@ -16,7 +16,7 @@ Is it a bug fix, copy change, or implementing something already decided?
 ├── Yes → Skip this skill. Do the work.
 │         Exception: you see a safety, consent, legal or data-loss risk → name it in one line, then do the work.
 └── No
-    ├── Could it be undone in under a day, by one person, with no customer data or money involved?
+    ├── Could it be undone in under a day, by one person, with no customer data or money involved, and before any customer relies on it?
     │   └── Yes → QUICK review (≤150 words): problem, call from the step 5 tree, why, what would change it.
     └── No → FULL review: steps 2–6, output as the decision record.
 ```
@@ -84,12 +84,14 @@ Does a hard constraint block the proposal?
         Is the problem (who + consequence from step 2) Observed?
         ├── No → TEST the problem, not the solution.
         └── Yes
-            Is the riskiest assumption Observed, or could the build be switched off within a day with no customer data lost and no money spent?
+            Is the riskiest assumption Observed, or could the build be switched off within a day with no customer data lost, no money spent and no customer workflow depending on it?
             ├── Yes → Is something else (dependency, capacity, priority) blocking it now?
             │         ├── Yes → DEFER. Name the condition that reopens it.
             │         └── No  → BUILD the smallest scope that solves the Observed problem.
             └── No  → TEST the riskiest assumption.
 ```
+
+"Can be switched off" is not "cheap to undo": once customers rely on a feature, removing it costs them, and keeping it costs support and maintenance. So a feature customers would build a habit or workflow around never passes the reversibility test. Why: most decisions that look two-way are one-way for a product team.
 
 Harm comes before the problem check because a feature shown to hurt customers stops whether or not anyone wrote down its problem. "Owner: unknown" never turns a Test into a Defer; Defer only on a named blocker. Why: an unknown owner is a gap to flag, not a reason to stall.
 
