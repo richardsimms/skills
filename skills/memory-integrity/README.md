@@ -1,11 +1,9 @@
 # Memory integrity
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft** — instructions available; not yet validated.
 
 Stage: Make it real
 
 **Can we trust what the system knows?**
 
-Responsibility: Evaluate recall, provenance, freshness, consent and factual accuracy.
-
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/memory-integrity/README.md)

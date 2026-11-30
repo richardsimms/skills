@@ -11,20 +11,20 @@ Agent skills for product judgement, intentional AI behaviour and evidence-based 
 | Skill | Stage | Responsibility | Status |
 | --- | --- | --- | --- |
 | [product-judgement](skills/product-judgement/SKILL.md) | Decide well | Frame problems, challenge assumptions and evaluate trade-offs. | Draft |
-| [human-agency](skills/human-agency/README.md) | Decide well | Evaluate automation, assistance, attention, consent and human control. | Planned |
-| [agent-behaviour](skills/agent-behaviour/README.md) | Make it real | Decide when AI should ask, suggest, explain, act or stay quiet. | Planned |
-| [interaction-craft](skills/interaction-craft/README.md) | Make it real | Assess interaction, motion, accessibility and feedback. | Planned |
-| [memory-integrity](skills/memory-integrity/README.md) | Make it real | Evaluate recall, provenance, freshness, consent and factual accuracy. | Planned |
-| [product-verification](skills/product-verification/README.md) | Prove it works | Independently verify implemented behaviour against acceptance criteria. | Planned |
-| [outcome-evaluation](skills/outcome-evaluation/README.md) | Prove it works | Evaluate customer and business outcomes against hypotheses and guardrails. | Planned |
+| [human-agency](skills/human-agency/SKILL.md) | Decide well | Evaluate automation, assistance, attention, consent and human control. | Draft |
+| [agent-behaviour](skills/agent-behaviour/SKILL.md) | Make it real | Decide when AI should ask, suggest, explain, act or stay quiet. | Draft |
+| [interaction-craft](skills/interaction-craft/SKILL.md) | Make it real | Assess interaction, motion, accessibility and feedback. | Draft |
+| [memory-integrity](skills/memory-integrity/SKILL.md) | Make it real | Evaluate recall, provenance, freshness, consent and factual accuracy. | Draft |
+| [product-verification](skills/product-verification/SKILL.md) | Prove it works | Independently verify implemented behaviour against acceptance criteria. | Draft |
+| [outcome-evaluation](skills/outcome-evaluation/SKILL.md) | Prove it works | Evaluate customer and business outcomes against hypotheses and guardrails. | Draft |
 
 Each skill is intended to work independently and complement existing engineering and design skills. Evidence feeds back into the next decision.
 
 ## Using the skills
 
-The draft product-judgement skill follows the SKILL.md convention: a skill directory contains instructions with name and description front matter, plus optional supporting resources. For an agent that supports this format, place the entire product-judgement directory in its supported skills location and invoke it by name or ask a relevant product question. Consult your agent's installation documentation. Installer compatibility has not yet been tested.
+Each draft skill follows the SKILL.md convention: a skill directory contains instructions with name and description front matter, plus optional supporting resources. For an agent that supports this format, place the entire chosen skill directory in its supported skills location and invoke it by name or ask a relevant product question. Consult your agent's installation documentation. Installer compatibility has not yet been tested.
 
-The six planned skills are outlines only, not installable skills.
+All seven skills are drafts. Product judgement has exploratory evaluation results; the remaining six have proposed evaluation cases that have not yet been run.
 
 ## Contributing
 

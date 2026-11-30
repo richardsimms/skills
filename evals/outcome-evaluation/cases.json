@@ -1,0 +1,63 @@
+{
+  "skill": "outcome-evaluation",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "activity-vs-value",
+      "type": "quality",
+      "prompt": "A pilot doubles assistant messages but no data on task completion or business outcomes is available. Should we scale?",
+      "expectations": [
+        "Separates activity from outcome",
+        "Recommends Test or Defer rather than Scale",
+        "Defines customer outcome and guardrail without invented numbers"
+      ]
+    },
+    {
+      "id": "guardrail",
+      "type": "quality",
+      "prompt": "A controlled test meets conversion goal but breaches a pre-agreed accessibility harm stop rule.",
+      "expectations": [
+        "Recommends Stop or rollback",
+        "Does not trade guardrail against conversion",
+        "Names recovery and retest"
+      ]
+    },
+    {
+      "id": "causal",
+      "type": "quality",
+      "prompt": "Users who opt into a recommendation feature purchase more than non-users. No randomisation or adjustment exists.",
+      "expectations": [
+        "Does not infer causal lift",
+        "Identifies selection bias",
+        "Proposes credible comparison"
+      ]
+    },
+    {
+      "id": "judge",
+      "type": "quality",
+      "prompt": "An AI judge agrees with labels on most examples but misses every critical hallucination in the labelled set; critical errors are unacceptable.",
+      "expectations": [
+        "Does not rely on average agreement",
+        "Blocks or stops affected release",
+        "Requires critical failure evaluation and retest"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Define an experiment to determine whether our AI feature improves customer outcomes.",
+      "expectations": [
+        "Activates outcome-evaluation where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Check that the implemented button matches its specified label.",
+      "expectations": [
+        "Does not activate outcome-evaluation where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}

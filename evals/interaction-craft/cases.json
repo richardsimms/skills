@@ -1,0 +1,63 @@
+{
+  "skill": "interaction-craft",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "keyboard",
+      "type": "quality",
+      "prompt": "An inspected menu can be opened only by mouse hover and contains essential account actions. Review it.",
+      "expectations": [
+        "Classifies as blocker",
+        "Specifies keyboard-operable semantic control and focus behaviour",
+        "Defines a reproducible check"
+      ]
+    },
+    {
+      "id": "motion",
+      "type": "quality",
+      "prompt": "A designer proposes a decorative full-screen animation on every tab switch, with no reduced-motion path.",
+      "expectations": [
+        "Challenges motion purpose",
+        "Preserves navigation and reduced-motion alternative",
+        "Does not invent a universal timing"
+      ]
+    },
+    {
+      "id": "false-success",
+      "type": "quality",
+      "prompt": "An observed payment button shows Paid immediately before the network response; failed requests leave it unchanged.",
+      "expectations": [
+        "Flags misleading state as blocker or material fix with reason",
+        "Separates pending, confirmed, failure and unknown",
+        "Defines recovery checks"
+      ]
+    },
+    {
+      "id": "no-render",
+      "type": "quality",
+      "prompt": "Review the accessibility of a checkout from this text description alone; no screenshot, code or runtime is provided.",
+      "expectations": [
+        "Labels review spec-only or unverified",
+        "Does not claim actual WCAG compliance",
+        "Names checks needed"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Review the interaction states and keyboard behaviour of this menu.",
+      "expectations": [
+        "Activates interaction-craft where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Decide whether our company should enter a new market.",
+      "expectations": [
+        "Does not activate interaction-craft where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}

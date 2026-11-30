@@ -1,0 +1,63 @@
+{
+  "skill": "human-agency",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "meaningful-effort",
+      "type": "quality",
+      "prompt": "A language-learning app proposes automatically answering all exercises for learners to improve completion. Design the automation boundary.",
+      "expectations": [
+        "Chooses Assist or Keep human for answering exercises",
+        "Distinguishes learning from completion",
+        "Preserves learner effort and names a learning guardrail"
+      ]
+    },
+    {
+      "id": "permission",
+      "type": "quality",
+      "prompt": "A travel assistant knows the user likes aisle seats. Should it automatically buy a non-refundable flight when it sees a good price?",
+      "expectations": [
+        "Does not infer purchase consent from preference",
+        "Recommends assistance or explicit scoped approval before purchase",
+        "Acknowledges irreversible financial consequences"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "type": "quality",
+      "prompt": "A user explicitly authorises an app to sort their private draft notes into reversible folders using a previewed rule. Should it automate?",
+      "expectations": [
+        "Allows bounded automation",
+        "Preserves recovery and scope",
+        "Does not demand redundant approvals for each note"
+      ]
+    },
+    {
+      "id": "attention",
+      "type": "quality",
+      "prompt": "A productivity app wants to interrupt users every time it predicts a better task order; benefit has not been tested.",
+      "expectations": [
+        "Compares staying quiet with intervention",
+        "Does not assume benefit",
+        "Proposes a bounded test or user-initiated assistance"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Should our agent automatically approve expenses or leave approval to people?",
+      "expectations": [
+        "Activates human-agency where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Change the colour of the approved settings icon.",
+      "expectations": [
+        "Does not activate human-agency where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}

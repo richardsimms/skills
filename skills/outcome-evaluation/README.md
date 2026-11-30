@@ -1,11 +1,9 @@
 # Outcome evaluation
 
-Status: **planned** — outline only, not an executable skill.
+Status: **draft** — instructions available; not yet validated.
 
 Stage: Prove it works
 
 **Did it make a meaningful difference?**
 
-Responsibility: Evaluate customer and business outcomes against hypotheses and guardrails.
-
-Before publishing, define activation, decision rules, scope, output, worked examples and evaluation cases. See [authoring guidance](../../CONTRIBUTING.md).
+[Read the skill](SKILL.md) · [Review record](references/review-record.md) · [Examples](references/examples.md) · [Evaluation](../../evals/outcome-evaluation/README.md)

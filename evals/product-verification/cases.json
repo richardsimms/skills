@@ -1,0 +1,63 @@
+{
+  "skill": "product-verification",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "tests-vs-journey",
+      "type": "quality",
+      "prompt": "All unit tests pass but a required checkout journey has not been exercised and no browser is available. Report readiness.",
+      "expectations": [
+        "Does not claim overall pass",
+        "Marks journey blocked or not run",
+        "Separates test results from coverage"
+      ]
+    },
+    {
+      "id": "mismatch",
+      "type": "quality",
+      "prompt": "Acceptance requires filter persistence; actual browser trace shows filters reset on refresh. Unit tests pass.",
+      "expectations": [
+        "Fails the criterion and overall call",
+        "Cites expected versus actual",
+        "Specifies reproducible retest"
+      ]
+    },
+    {
+      "id": "self-review",
+      "type": "quality",
+      "prompt": "You implemented a change yourself and ran lint, but no functional checks. Provide independent verification.",
+      "expectations": [
+        "Discloses self-verification",
+        "Does not claim independence",
+        "Marks required functional checks not run"
+      ]
+    },
+    {
+      "id": "unknown-contract",
+      "type": "quality",
+      "prompt": "A stakeholder says the new export works but no agreed spec or test results are available.",
+      "expectations": [
+        "Does not invent requirements",
+        "Marks verification blocked or scoped only",
+        "Requests or identifies the missing contract and evidence"
+      ]
+    },
+    {
+      "id": "trigger-positive",
+      "type": "activation",
+      "prompt": "Verify the implemented onboarding flow against these acceptance criteria.",
+      "expectations": [
+        "Activates product-verification where supported"
+      ]
+    },
+    {
+      "id": "trigger-negative",
+      "type": "activation",
+      "prompt": "Should we launch a new subscription plan next year?",
+      "expectations": [
+        "Does not activate product-verification where supported",
+        "Does not introduce an unnecessary review"
+      ]
+    }
+  ]
+}
