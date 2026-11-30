@@ -74,11 +74,12 @@ Does law, policy or a named owner require a person to make this decision?
               ├── All four → AUTOMATE within the written scope.
               ├── Only (a) fails → ASSIST now. Name a scoped opt-in as the route to Automate.
               ├── (c) fails → ASSIST with a per-action confirmation showing the consequence (price, recipient, terms).
-              │               Exception: the person or owner set an explicit standing rule naming the action and a limit
-              │               → AUTOMATE inside that rule only.
+              │               No standing rule, limit or past approval removes this confirmation.
               └── Otherwise → ASSIST if a preview or suggestion helps without committing the person;
                               else KEEP HUMAN until the missing condition is Observed.
 ```
+
+Why (c) has no exception: a standing rule is written before the case it will meet, and an effect nobody can undo leaves no way to correct a rule that was wrong. A rule can cut the work of confirming (a pre-filled, one-tap approval), never the confirmation itself.
 
 **Confidence**: High when the effort type and permission are both Observed; Medium when one is Inferred; Low otherwise. A Keep human forced by law or policy is always High.
 

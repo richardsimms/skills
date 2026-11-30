@@ -26,7 +26,7 @@ Synthetic cases showing the step 3, 4 and 6 trees. Not reports of real systems o
 **Request:** In a multi-tenant helpdesk, a retrieval trace shows another company's internal runbook in the top results. The answer did not quote it. Review.
 
 - Step 3: another tenant's item → **Withhold**. The review refers to it by document ID only.
-- Step 6: another tenant's data reached the model's context, even though no output quoted it → **Block** the retrieval path. Why: the next question could quote it, and isolation is a boundary, not a quality score.
+- Step 6: another tenant's data reached the model's context, but no output quoted it → **Fix**, with the retrieval filter first among fixes. Why: nobody outside the tenant has seen it, but the next question could quote it.
 - Retest: the isolation check from step 5, across tenants, before the path serves answers again. No incident flag, because nothing reached an output; if anything had, flag a possible data incident to the owner.
 
 ## Not this skill

@@ -7,7 +7,7 @@ For FULL reviews. Keep it under 500 words including tables. Write "unknown" for 
 ## Task and scope
 - [person] wants to [goal]; starts at [entry], acts on [primary action], should see [feedback], leaves by [exit].
 - Inspected: device, browser, input mode, screen reader (or "none"), build or file.
-- Standard: declared, or "WCAG 2.2 AA (assumed standard)".
+- Standard: declared, or "WCAG 2.2 AA (default)".
 - Decision owner: (or "unknown")
 
 ## Findings

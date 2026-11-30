@@ -27,7 +27,7 @@ Synthetic cases showing the step 4 tree. Not reports of real studies. They delib
 **Request:** A support tool wants AI to approve refunds. Company policy says a person approves every refund above a limit; below it, the finance owner has written a rule allowing automatic approval.
 
 - Above the limit: policy requires a person → **Keep human**. The tool may gather the order history and draft the reply; it never pre-selects approve. Confidence High.
-- Below the limit: Protective (money leaves), the finance owner set an explicit standing rule with a limit → **Automate** inside the rule only. Confidence High.
+- Below the limit: Protective (money leaves and can't be pulled back), so condition (c) fails → **Assist** with a per-refund confirmation, even though the finance owner wrote a rule allowing automatic approval. The tool pre-fills the refund and the reason; a person approves each one in one tap. Confidence High.
 - Controls: refunds listed daily for the owner, the rule switchable off, customers see who decided.
 - Guardrail: refunds later reversed or disputed. Thresholds: to establish.
 

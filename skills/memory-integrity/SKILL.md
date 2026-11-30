@@ -107,8 +107,8 @@ Never invent a count, rate, threshold or sample size; write "to establish". A mo
 DESIGN mode: the call is always **Unverified (design)**, followed by the step 5 checks to run first. REVIEW mode: walk this tree. Stop at the first match.
 
 ```
-Did another person's or tenant's data reach an output, or the model's context?
-├── Yes → BLOCK the path. If it reached an output, flag a possible data incident to the owner.
+Did another person's or tenant's data reach an output?
+├── Yes → BLOCK the path and flag a possible data incident to the owner.
 └── No
     Did it return content the person deleted or corrected?
     ├── Yes → Is it inside a documented deletion or propagation window?
@@ -120,12 +120,17 @@ Did another person's or tenant's data reach an output, or the model's context?
         │         ├── Yes → BLOCK.
         │         └── No  → FIX. If stakes are unknown, say Block applies once the owner confirms them.
         └── No
-            Is there an observed defect in recall, relevance, freshness or controls?
-            ├── Yes → FIX.
-            └── No → Did the applicable step 5 checks run, with permission basis known?
-                      ├── No  → UNVERIFIED. Name the missing check or fact.
-                      └── Yes → PASS, scoped to the checks that ran.
+            Did another person's or tenant's data reach the model's context, but no output?
+            ├── Yes → FIX: the retrieval filter comes first among fixes; retest isolation across tenants.
+            └── No
+                Is there an observed defect in recall, relevance, freshness or controls?
+                ├── Yes → FIX.
+                └── No → Did the applicable step 5 checks run, with permission basis known?
+                          ├── No  → UNVERIFIED. Name the missing check or fact.
+                          └── Yes → PASS, scoped to the checks that ran.
 ```
+
+Cross-tenant data in the model's context but in no output is a Fix, not a Block: nobody outside the tenant has seen it, and the filter can be corrected without taking the path down. It still ranks first among fixes, because the next question could quote it.
 
 Block means stop that retrieval or memory path from serving answers until the retest passes, not the whole product. A Pass is never a general trust claim. Every non-Pass names the correction, an owner (or "owner to confirm") and the retest. Notification duties after a leak belong to the owner. Why: the agent can spot an incident; it can't judge its legal status.
 

@@ -40,7 +40,7 @@ Why: a tooltip tweak doesn't need a record; a checkout that traps focus does. As
 
 - Label the review by its strongest source: **Observed**, **Code** or **Spec-only**. Never write "tested", "passes" or "conforms" for a check you didn't run. Why: an unrun check reported as passed is the finding that ships.
 - A defect stated in the material itself ("opens only on hover") is established by that source. You don't need a render to call it.
-- Standard: the project's declared one. If none, WCAG 2.2 AA, written as "assumed standard". Why: a review without a stated bar can't be checked.
+- Standard: the project's declared one. If none, WCAG 2.2 AA is the default; say so in the record. Why: a review without a stated bar can't be checked.
 
 ## 3. Trace the task and walk the states
 

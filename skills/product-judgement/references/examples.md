@@ -23,9 +23,9 @@ Synthetic cases showing the step 5 tree. Not reports of real experiments. They d
 
 **Request:** Support handled 60 requests last month for a PDF receipt; customers have no way to get one themselves; the billing data exists. Receipt download, or a full billing portal?
 
-- Problem and riskiest assumption (a download gives them their receipt) both Observed.
+- Problem Observed (60 requests, no self-serve route). Riskiest assumption (a download is what solves it) Inferred: requests name a solution but don't prove it.
 - Portal: solves problems nobody reported, at many times the cost.
-- Tree: no constraint, no harm, problem Observed, riskiest assumption Observed, nothing blocking → **Build** the download. Confidence High.
+- Tree: no constraint, no harm, problem Observed, riskiest assumption Inferred but the download can be switched off within a day with no data lost, nothing blocking → **Build** the download. Confidence Medium.
 - Verify it works: correct amounts, only the account owner's receipts, keyboard accessible. Check it helped: receipt requests to support fall (baseline: last month's 60).
 
 ## Recommendations with mixed results

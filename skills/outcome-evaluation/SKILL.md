@@ -108,7 +108,9 @@ Did a hard constraint or pre-agreed guardrail fail, in any segment?
                           └── No  → STOP. Say what evidence would reopen it.
 ```
 
-A guardrail nobody measured counts as No at the first node and goes in the record as a gap. Observed harm in a controlled comparison counts as a failed guardrail even if nobody agreed one in advance. Harm seen only before/after blocks Scale and goes to TEST.
+A guardrail nobody measured counts as No at the first node and goes in the record as a gap.
+
+**Harm with no pre-agreed guardrail never triggers STOP by itself.** Walk the tree as normal, then put a **Flagged harm** line first in the record: what was seen, in which segment, whether it came from a controlled comparison or only before/after, and a proposal to add it as a guardrail for the next run. The owner decides what it means. Why: only a guardrail agreed before results is a rule; turning a harm noticed afterwards into an automatic Stop is a rule chosen after seeing the data. Hiding it would be worse, so it leads the record.
 
 **Confidence** describes how sure the evidence makes us about the outcome, not about the call:
 - **High**: the deciding branch rests on a controlled comparison with a pre-agreed rule, or on a confirmed constraint or guardrail breach.
@@ -139,6 +141,7 @@ See [worked examples](references/examples.md) for the tree applied to synthetic 
 - [ ] No activity metric is the primary outcome
 - [ ] No Scale rests on before/after, self-selected or reconstructed evidence
 - [ ] No average offsets a failed guardrail or segment
+- [ ] Harm with no pre-agreed guardrail is flagged first in the record, not turned into Stop
 - [ ] AI quality is judged on critical failures, not average agreement
 - [ ] The call is the one the tree in step 5 gives, and confidence matches
 - [ ] "What moved" is filled in for product-judgement

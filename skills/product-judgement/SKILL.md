@@ -54,6 +54,7 @@ Strict rules, because each is a way confident-sounding advice goes wrong:
 - **Engagement is not the outcome.** Clicks, opens or chat volume are Observed activity; whether the customer got what they came for is a separate claim. Why: a feature can be busy and harmful at the same time.
 - **Correlation in a pilot is Inferred at best, never causal**, until a controlled comparison says otherwise.
 - **"We can build it" is never evidence anyone will use it.**
+- **Requests for a specific solution are Observed evidence of the problem, Inferred for the solution.** Ninety requests for a CSV export show people need their data out; they suggest an export is the fix but don't prove it. Why: customers name the nearest solution they can picture, not always the one that works.
 
 Then pick the **riskiest assumption**: the one that, if false, makes the proposal worthless. Not the easiest one to test. Why: teams test what's cheap to test and learn nothing that matters.
 
