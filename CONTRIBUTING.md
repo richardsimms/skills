@@ -11,6 +11,10 @@ Each skill owns a distinct product responsibility. Prefer decision rules and evi
 
 Use lowercase hyphenated names matching the directory. Include YAML front matter with name and description. Keep instructions portable and avoid dependencies on specific agents or private systems. Planned skills have README outlines only until an executable draft exists.
 
+## Plugin packaging
+
+The repository is also a Claude Code plugin (`product-builder`) and its own marketplace (`richardsimms`), defined in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. The plugin picks up every folder under `skills/`, so a new skill needs no manifest change. When a release changes the skills, bump `version` in both files to the same value, because Claude Code only offers an update when the version changes. Check with `claude plugin validate . --strict` before merging.
+
 ## Quality gates
 
 1. Explain when the skill should and should not activate.
