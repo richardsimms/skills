@@ -13,7 +13,7 @@ Use lowercase hyphenated names matching the directory. Include YAML front matter
 
 ## Plugin packaging
 
-The repository is also a Claude Code plugin (`product-builder`) and its own marketplace (`richardsimms`), defined in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. The plugin picks up every folder under `skills/`, so a new skill needs no manifest change. When a release changes the skills, bump `version` in both files to the same value, because Claude Code only offers an update when the version changes. Check with `claude plugin validate . --strict` before merging.
+The repository is also a Claude Code plugin (`rstack`) and its own marketplace (`richardsimms`), defined in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. The plugin picks up every folder under `skills/`, and every file under `agents/`, so a new skill or subagent needs no manifest change. A new skill that belongs in a workflow should also be added to the playbook that uses it under `skills/rstack-mode/playbooks/`, and to the tables in `rstack-mode` and `rstack-help`. When a release changes the skills, bump `version` in both files to the same value, because Claude Code only offers an update when the version changes. Check with `claude plugin validate . --strict` before merging.
 
 ## Quality gates
 

@@ -1,7 +1,7 @@
 {
-  "name": "product-builder",
-  "version": "0.1.0",
-  "description": "Agent skills for product judgement, intentional AI behaviour and evidence-based development: decide well, make it real, prove it works.",
+  "name": "rstack",
+  "version": "0.2.0",
+  "description": "Richard Simms's product stack: seven skills, a router and six playbooks for product judgement, intentional AI behaviour and evidence-based development. Decide well, make it real, prove it works.",
   "author": {
     "name": "Richard Simms",
     "url": "https://www.rsimms.com"
@@ -16,6 +16,7 @@
     "ai-agents",
     "evaluation",
     "accessibility",
-    "skills"
+    "skills",
+    "workflows"
   ]
 }
