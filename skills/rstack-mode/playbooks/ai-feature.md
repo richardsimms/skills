@@ -26,6 +26,7 @@ Ends with: Ask, Suggest, Explain, Act or Stay quiet per state, plus the report a
 > Specify the interface states for the booking assistant: thinking, proposing, confirmed, failed, undone.
 
 Ends with: the states, motion, focus and accessibility, and the checks that prove them.
+Build the feature now, against steps 2 and 3. If nobody is building it in this session, stop here and resume at step 4 once a build exists.
 
 ### 4. Verify against the scenarios · `product-verification` (via the `verifier` subagent)
 

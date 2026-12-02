@@ -20,12 +20,12 @@ Is it one question a single skill answers? ("is this worth building", "did it pa
     ├── Results are in from something shipped or piloted       → did-it-work
     ├── Someone says it's done, fixed or ready                 → ready-to-ship
     ├── The idea is not yet decided                            → should-we-build
-    ├── An AI will act, suggest or interrupt for the person    → ai-feature
     ├── The system will remember or retrieve things over time  → add-memory
+    ├── An AI will act, suggest or interrupt for the person    → ai-feature
     └── A new piece of product or UI, already decided          → build-something-new
 ```
 
-Why: a playbook is only worth its steps when the work crosses more than one decision. One question gets one skill.
+Why: a playbook is only worth its steps when the work crosses more than one decision. One question gets one skill. Memory comes before the broader AI branch because an assistant that remembers still needs the memory contract; add-memory already covers its agent behaviour.
 
 If two branches fit, pick the earlier one and say so in one line. If none fits, say which skill you'd call instead and call it.
 

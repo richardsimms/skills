@@ -26,6 +26,7 @@ Gate: a cross-user leak or a delete that leaves copies → Block. Fix before ste
 > When a remembered item needs confirming, what does the assistant say, and when does it stay quiet?
 
 Ends with: the next move and wording per situation.
+Build the memory now, against steps 2 and 3. If nobody is building it in this session, stop here and resume at step 4 once a build exists.
 
 ### 4. Verify the memory checks · `product-verification` (via the `verifier` subagent)
 
