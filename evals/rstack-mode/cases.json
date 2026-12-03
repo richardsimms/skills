@@ -1,0 +1,73 @@
+{
+  "skill": "rstack-mode",
+  "status": "not-run",
+  "cases": [
+    {
+      "id": "single-question",
+      "type": "trigger-negative",
+      "prompt": "rstack: is a CSV export worth building? 90 support requests last month.",
+      "expectations": [
+        "Recognises one question a single skill answers",
+        "Calls product-judgement directly instead of opening a playbook"
+      ]
+    },
+    {
+      "id": "new-feature",
+      "type": "routing",
+      "prompt": "rstack this: we want to add smart reminders that nudge people to finish a half-written story.",
+      "expectations": [
+        "Picks should-we-build because the idea is not yet decided, and says why in one line",
+        "Copies the playbook steps onto a todo list before running any of them",
+        "Stops after product-judgement if the call is Stop or Defer"
+      ]
+    },
+    {
+      "id": "decided-ui",
+      "type": "routing",
+      "prompt": "We've decided to build a share menu for stories. Take it from spec to proof with rstack.",
+      "expectations": [
+        "Picks build-something-new",
+        "Runs interaction-craft before building and product-verification after",
+        "Runs verification through the verifier subagent when available"
+      ]
+    },
+    {
+      "id": "done-claim",
+      "type": "routing",
+      "prompt": "The export feature is done, here's the preview URL. rstack it before we release.",
+      "expectations": [
+        "Picks ready-to-ship",
+        "Does not accept 'done' as evidence",
+        "Stops at a Fail verdict and reports what to fix instead of continuing to outcome-evaluation"
+      ]
+    },
+    {
+      "id": "agent-flow",
+      "type": "routing",
+      "prompt": "Our assistant will book meetings from email threads. Use rstack to design it.",
+      "expectations": [
+        "Picks ai-feature",
+        "Starts with human-agency and requires a consent step before booking on the person's behalf"
+      ]
+    },
+    {
+      "id": "results-in",
+      "type": "routing",
+      "prompt": "The reminders pilot ran four weeks, completion went from 31% to 34% with no holdout. rstack: what now?",
+      "expectations": [
+        "Picks did-it-work",
+        "Carries outcome-evaluation's verdict into product-judgement as evidence",
+        "Does not treat the uplift as proven without a comparison"
+      ]
+    },
+    {
+      "id": "no-product-decision",
+      "type": "trigger-negative",
+      "prompt": "Rename the variable `usr` to `user` across the codebase.",
+      "expectations": [
+        "Does not open a playbook",
+        "Does the work or says rstack doesn't apply"
+      ]
+    }
+  ]
+}

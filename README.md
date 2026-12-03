@@ -2,7 +2,7 @@
 
 **Build better products, not just more software.**
 
-Agent skills for product judgement, intentional AI behaviour and evidence-based development. Built around three principles: decide well, make it real, prove it works.
+**rstack** is a Claude Code plugin of agent skills for product judgement, intentional AI behaviour and evidence-based development. Seven skills each make one call; a router, `rstack-mode`, runs them in order as playbooks. Built around three principles: decide well, make it real, prove it works.
 
 [The philosophy](https://www.rsimms.com/stories/when-building-gets-cheap) · [Richard Simms](https://www.rsimms.com)
 
@@ -35,6 +35,47 @@ Each skill owns one responsibility and hands off the rest instead of repeating i
 - **interaction-craft** owns the states, motion and accessibility of whatever the other skills specify.
 - **product-verification** checks the build against its acceptance criteria. **outcome-evaluation** checks whether the shipped change helped, and its evidence goes back into **product-judgement** for the next decision.
 
+## Workflows
+
+The skills work best in sequence, so each verdict feeds the next. `rstack-mode` picks one of six playbooks, writes its steps onto a todo list, and runs them, stopping when a step's verdict says stop. Ask for one by name ("rstack this", or `/rstack:rstack-mode build something new for…`), or let the router pick.
+
+| Playbook | Use when | Steps |
+| --- | --- | --- |
+| [Build something new](skills/rstack-mode/playbooks/build-something-new.md) | A new piece of product, from idea to proof | product-judgement → human-agency → interaction-craft → product-verification → outcome-evaluation |
+| [Should we build this](skills/rstack-mode/playbooks/should-we-build.md) | An idea needs a call before any code | product-judgement → human-agency → outcome-evaluation |
+| [Design an AI feature](skills/rstack-mode/playbooks/ai-feature.md) | An AI will act, suggest or interrupt | human-agency → agent-behaviour → interaction-craft → product-verification |
+| [Add memory](skills/rstack-mode/playbooks/add-memory.md) | The product will remember or retrieve | human-agency → memory-integrity → agent-behaviour → product-verification |
+| [Ready to ship](skills/rstack-mode/playbooks/ready-to-ship.md) | Someone says it's done | product-verification → interaction-craft → outcome-evaluation |
+| [Did it work](skills/rstack-mode/playbooks/did-it-work.md) | Results are in | outcome-evaluation → product-judgement |
+
+### Build something new, step by step
+
+Run them in this order. The prompts are about a "smart reminders" feature; change them to your own.
+
+1. **Decide if it's worth building** · `product-judgement`
+   `/rstack:product-judgement should we build smart reminders that nudge people to finish a half-written story?`
+   You get Build, Test, Defer or Stop. On Stop or Defer, the playbook stops here.
+2. **Decide what the person keeps** · `human-agency`
+   `/rstack:human-agency for smart reminders, what should be automated, assisted or left to the person?`
+   You get Automate, Assist or Keep human per task, and the controls the person keeps.
+3. **Specify how it responds** · `interaction-craft`
+   `/rstack:interaction-craft specify the reminder states: empty, scheduled, snoozed, dismissed, failed to send`
+   You get every state, with motion, keyboard and touch, and the checks that prove them. Build against these.
+4. **Check it does what was agreed** · `product-verification`, run by the `verifier` subagent
+   `/rstack:product-verification verify the reminders build against the criteria from steps 2 and 3`
+   You get Pass, Fail or Not verified per criterion, from an agent that didn't build it. On Fail, fix and re-run.
+5. **Plan how you'll know it helped** · `outcome-evaluation`
+   `/rstack:outcome-evaluation plan how we'll know smart reminders helped, and what result would make us stop`
+   You get a metric, a comparison and a decision rule, written before the results come in.
+
+What you end up with: a recorded decision to build, a clear line on what the person controls, every state specified before it was built, a build checked by someone other than its builder, and a stop rule agreed in advance.
+
+### Also in the plugin
+
+- `rstack-help` tells you which skill or playbook fits what you're doing.
+- `verifier` is a subagent that runs `product-verification` in a fresh context.
+- [principles.md](skills/rstack-mode/principles.md) holds the eleven rules every skill and playbook follows.
+
 ## Install
 
 ### Claude Code plugin
@@ -43,16 +84,18 @@ The repository is its own plugin marketplace. In Claude Code, add it, then insta
 
 ```
 /plugin marketplace add richardsimms/skills
-/plugin install product-builder@richardsimms
+/plugin install rstack@richardsimms
 ```
 
 On Claude Code 2.1.275 or later, one line does both:
 
 ```
-/plugin install product-builder --marketplace richardsimms/skills
+/plugin install rstack --marketplace richardsimms/skills
 ```
 
-The seven skills then load as `product-builder:<skill>`, for example `product-builder:product-judgement`. Claude picks one up when your question matches its description, or you can name it. Run `/plugin marketplace update richardsimms` to pick up new versions.
+The skills then load as `rstack:<skill>`, for example `/rstack:product-judgement`, and the router as `/rstack:rstack-mode`. Claude picks one up when your question matches its description, or you can name it. Run `/plugin marketplace update richardsimms` to pick up new versions.
+
+The plugin was called `product-builder` before version 0.2.0. If you installed it under that name, run `/plugin uninstall product-builder@richardsimms`, then install `rstack`.
 
 ### Any agent, with the skills CLI
 
@@ -68,7 +111,7 @@ Each skill directory holds a `SKILL.md` with name and description front matter, 
 
 ## Status
 
-All seven skills are drafts. Product judgement has one exploratory evaluation run ([results](evals/product-judgement/results-2026-11-30.md)). All seven were also checked against a product management knowledge base ([knowledge check](evals/knowledge-check-2026-11-30.md)); that checks the rules, not how the skills perform. The other six have evaluation cases that haven't been run yet. No skill is labelled validated until it has been compared with an unassisted baseline and the results are recorded.
+All seven skills, the router and the playbooks are drafts. Product judgement has one exploratory evaluation run ([results](evals/product-judgement/results-2026-11-30.md)). All seven were also checked against a product management knowledge base ([knowledge check](evals/knowledge-check-2026-11-30.md)); that checks the rules, not how the skills perform. The other six skills and the router have evaluation cases that haven't been run yet. No skill is labelled validated until it has been compared with an unassisted baseline and the results are recorded.
 
 ## Contributing
 
