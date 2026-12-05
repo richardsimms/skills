@@ -10,7 +10,7 @@ Apply the [stage policy](../stages.md) when scoping these steps and handing off.
 
 ## Steps
 
-### 1. Verify it · `product-verification` (via the `verifier` subagent)
+### 1. Verify it · `product-verification` (follow the [verification brief](../references/verifier.md))
 
 > The export feature is done. Verify it against its acceptance criteria on the preview build.
 

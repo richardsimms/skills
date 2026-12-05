@@ -25,19 +25,14 @@ Do they have one question?
 
 ## What rstack is
 
-Seven skills, one router, six playbooks and one subagent, built on three principles: decide well, make it real, prove it works.
+Seven skills, one router, six playbooks and a verification brief, built on three principles: decide well, make it real, prove it works.
 
-- **Skills** each make one call and hand off the rest. Call one by name, for example `/rstack:product-judgement`.
+- **Skills** each make one call and hand off the rest. Ask for one by name, for example “Use product-judgement to assess this proposal.”
 - **rstack-mode** picks a playbook, puts its steps on a todo list, and runs the skills in order, stopping when a verdict says stop.
-- **Playbooks**: build-something-new, should-we-build, ai-feature, add-memory, ready-to-ship, did-it-work. The table in `rstack-mode/SKILL.md` lists their steps.
-- **verifier** is a subagent that checks a build in a fresh context, so the agent that built it doesn't mark its own work.
-- **Principles** live in `rstack-mode/principles.md`.
+- **Playbooks**: build-something-new, should-we-build, ai-feature, add-memory, ready-to-ship, did-it-work. The table in [rstack mode](../rstack-mode/SKILL.md) lists their steps.
+- **Verification** uses a fresh reviewer when the host supports one. The [verification brief](../rstack-mode/references/verifier.md) carries the criteria and evidence requirements.
+- **Principles** live in [rstack principles](../rstack-mode/principles.md).
 
-## Install and update
+## Use rstack
 
-```
-/plugin marketplace add richardsimms/skills
-/plugin install rstack@richardsimms
-```
-
-Update with `/plugin marketplace update richardsimms`. Anyone who installed the earlier `product-builder` plugin should uninstall it (`/plugin uninstall product-builder@richardsimms`) and install `rstack`.
+Select the rstack plugin in ChatGPT or Codex and ask for rstack mode, a playbook or a specialist skill by name. For example, “Rstack this proposal for an AI feature.” The [source repository](https://github.com/richardsimms/skills) documents the original Claude edition.

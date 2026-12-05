@@ -31,7 +31,7 @@ Gate: if the core task comes back Keep human, return to step 1 with that as a co
 Ends with: the states, the smallest corrections and the checks that would prove them.
 Build the feature now, against these states. If nobody is building it in this session, stop here and resume at step 4 once a build exists.
 
-### 4. Check it does what was agreed · `product-verification` (via the `verifier` subagent)
+### 4. Check it does what was agreed · `product-verification` (follow the [verification brief](../references/verifier.md))
 
 > Verify the reminders build against the acceptance criteria from steps 2 and 3.
 
