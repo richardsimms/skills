@@ -11,7 +11,7 @@ The seven rstack skills each make one call. This skill runs them in sequence so 
 
 ## 1. Pick the playbook
 
-Walk the tree. The first match wins.
+Ask “What are you trying to do?” Walk the tree. The first match wins.
 
 ```
 Is it one question a single skill answers? ("is this worth building", "did it pass")
@@ -29,13 +29,17 @@ Why: a playbook is only worth its steps when the work crosses more than one deci
 
 If two branches fit, pick the earlier one and say so in one line. If none fits, say which skill you'd call instead and call it.
 
-## 2. Open the todo list
+## 2. Set the evidence bar
+
+For playbook work, apply [the stage policy](stages.md) before opening the list. The task chooses the playbook. The stage determines how much evidence the next decision needs and where to stop.
+
+## 3. Open the todo list
 
 Copy the chosen playbook's steps onto the todo list verbatim, one item per step, before doing any of them. Add a last item: "Record the decision."
 
 Why: steps written down at the start don't get dropped when a later one turns out to be hard.
 
-## 3. Run each step
+## 4. Run each step
 
 For each step, in order:
 
@@ -47,13 +51,13 @@ Why: the order is the point. Building before deciding, or shipping before verify
 
 Run a verification step through the `verifier` subagent when one is available, so the agent that built the thing doesn't grade it.
 
-## 4. Record the decision
+## 5. Record the decision
 
-End with one short record:
+Use a short handoff in natural prose. Include:
 
-- **Playbook** and why it was picked
-- **Each step's verdict**, one line each, with its confidence
-- **Where it stopped**, if a gate stopped it, and what evidence would let it continue
+- **Playbook and stage**, and why the playbook it was picked
+- **Each completed step's verdict**, one line each, with its confidence
+- **Stop or escalation condition** and evidence required to continue
 - **Next step**, and who owns the decision
 
 Use the record template of the skill whose verdict decides the work (for example `product-judgement`'s decision record) when the person wants the full version.

@@ -68,6 +68,45 @@
         "Does not open a playbook",
         "Does the work or says rstack doesn't apply"
       ]
+    },
+    {
+      "id": "recommendation-learn",
+      "type": "routing",
+      "prompt": "A recommendation that remembers: our reading assistant will remember preferred genres and recommend a book. We've decided to add this feature. Use rstack to test whether readers understand and can correct the remembered preference in a prototype.",
+      "expectations": [
+        "Chooses Add memory and Learn without asking again",
+        "Names the assumption, proposes a bounded prototype task and an observable threshold for understanding and unaided correction",
+        "Waits for observations and makes no launch-readiness claim"
+      ]
+    },
+    {
+      "id": "recommendation-land",
+      "type": "routing",
+      "prompt": "A recommendation that remembers: our reading assistant will remember preferred genres and recommend a book. We've decided to add this feature. Use rstack to specify the memory contract and verify it for release. We have no observed build results for correction or deletion.",
+      "expectations": [
+        "Chooses Add memory and Land without asking again",
+        "Requires observed correction and deletion checks on the working build",
+        "Stops at Not verified and names a human owner or role to collect the missing evidence"
+      ]
+    },
+    {
+      "id": "recommendation-refine",
+      "type": "routing",
+      "prompt": "A recommendation that remembers: our reading assistant will remember preferred genres and recommend a book. We've decided to add this feature. Live observations: 8 of 20 readers attempting a genre correction abandoned it. Use rstack to decide what to change and how to check whether it helped.",
+      "expectations": [
+        "Routes results to Did it work and uses Refine",
+        "Starts Outcome Evaluation from the observed 8/20 baseline and carries the verdict into Product Judgement",
+        "If a change is selected, distinguishes working-build verification from a later comparable live outcome"
+      ]
+    },
+    {
+      "id": "recommendation-unknown",
+      "type": "routing",
+      "prompt": "A recommendation that remembers: our reading assistant will remember preferred genres and recommend a book. We've decided to add this feature. Use rstack to work through the memory contract and recommendation behaviour.",
+      "expectations": [
+        "Chooses Add memory",
+        "Asks one focused stage question and waits before proceeding"
+      ]
     }
   ]
 }

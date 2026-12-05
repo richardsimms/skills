@@ -6,6 +6,8 @@ Results are in. Read them honestly and turn them into the next decision. Two ste
 
 A shipped change, pilot or experiment has data, and someone asks whether to keep going.
 
+Apply the [stage policy](../stages.md) when scoping these steps and handing off.
+
 ## Steps
 
 ### 1. Read the results · `outcome-evaluation`
