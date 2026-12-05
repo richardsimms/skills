@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Richard Simms",
+    "url": "https://www.rsimms.com"
+  },
+  "description": "Richard Simms’s product stack for deciding what to build, designing AI behaviour and verifying outcomes. Seven specialist skills, a router, a help skill and six playbooks.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Help me decide whether to build this feature.",
+          "Rstack this AI feature proposal.",
+          "Use rstack to check whether this build is ready to ship."
+        ],
+        "developerName": "Richard Simms",
+        "displayName": "rstack",
+        "longDescription": "Use rstack to decide what to build, design AI behaviour, review interaction and memory, verify a release or evaluate its outcomes. Start with a specialist skill or run one of six playbooks.",
+        "shortDescription": "Skills for product builders",
+        "logo": "./assets/rstack-icon.png",
+        "composerIcon": "./assets/rstack-icon.png"
+      }
+    }
+  },
+  "homepage": "https://www.rsimms.com/skills",
+  "keywords": [
+    "product",
+    "product-management",
+    "product-design",
+    "ai-agents",
+    "evaluation",
+    "accessibility",
+    "skills",
+    "workflows"
+  ],
+  "license": "MIT",
+  "name": "rstack",
+  "repository": "https://github.com/richardsimms/skills",
+  "version": "0.2.1"
+}
