@@ -39,6 +39,8 @@ Each skill owns one responsibility and hands off the rest instead of repeating i
 
 The skills work best in sequence, so each verdict feeds the next. `rstack-mode` picks one of six playbooks, writes its steps onto a todo list, and runs them, stopping when a step's verdict says stop. Ask for one by name ("rstack this", or `/rstack:rstack-mode build something new for…`), or let the router pick.
 
+The task selects the playbook. The [Learn, Land or Refine stage](skills/rstack-mode/stages.md) sets the evidence needed for the next decision.
+
 | Playbook | Use when | Steps |
 | --- | --- | --- |
 | [Build something new](skills/rstack-mode/playbooks/build-something-new.md) | A new piece of product, from idea to proof | product-judgement → human-agency → interaction-craft → product-verification → outcome-evaluation |

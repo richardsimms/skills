@@ -6,6 +6,8 @@ Specify an agent or AI assistant so it behaves the same way every time, then pro
 
 The product will have an AI act, suggest, ask or interrupt on the person's behalf, and the decision to build it is already made.
 
+Apply the [stage policy](../stages.md) when scoping these steps and handing off.
+
 ## Steps
 
 ### 1. Set the policy · `human-agency`

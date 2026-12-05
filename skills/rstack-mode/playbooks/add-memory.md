@@ -6,6 +6,8 @@ Give a product memory people can trust: what it keeps, when it uses it, and how 
 
 The product will store preferences, history or personal context, or retrieve documents to ground its answers.
 
+Apply the [stage policy](../stages.md) when scoping these steps and handing off.
+
 ## Steps
 
 ### 1. Decide what it may remember · `human-agency`

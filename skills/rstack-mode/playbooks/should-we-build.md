@@ -6,6 +6,8 @@ Turn an idea or proposal into a call before any code is written. Three steps.
 
 Someone brings a feature request, a stakeholder idea or two competing options, and the work hasn't started.
 
+Apply the [stage policy](../stages.md) when scoping these steps and handing off.
+
 ## Steps
 
 ### 1. Make the call · `product-judgement`

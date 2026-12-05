@@ -6,6 +6,8 @@ From an idea to a shipped piece of product you can prove works. Five steps, run 
 
 A new feature, screen or flow, where nobody has yet checked whether it's worth building, what the person keeps control of, or how you'll know it worked.
 
+Apply the [stage policy](../stages.md) when scoping these steps and handing off.
+
 ## Steps
 
 ### 1. Decide if it's worth building · `product-judgement`
