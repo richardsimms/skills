@@ -35,7 +35,7 @@ For playbook work, apply [the stage policy](stages.md) before opening the list. 
 
 ## 3. Open the todo list
 
-Copy the chosen playbook's steps onto the todo list verbatim, one item per step, before doing any of them. Add a last item: "Record the decision."
+Copy the chosen playbook's steps onto the todo list verbatim, one item per step, before doing any of them. Use the host's task list when available or track the same checklist in the conversation. Add a last item: "Record the decision."
 
 Why: steps written down at the start don't get dropped when a later one turns out to be hard.
 
@@ -43,19 +43,19 @@ Why: steps written down at the start don't get dropped when a later one turns ou
 
 For each step, in order:
 
-1. Call the named skill with the step's prompt, filled in with the person's own subject.
+1. Apply the named skill with the step's prompt, filled in with the person's own subject. If the host cannot invoke a skill by name, read the bundled instructions in `../<skill-name>/SKILL.md` and apply them directly.
 2. Carry its verdict into the next step as evidence. A verdict from an earlier step is **Observed** for the next skill only if that skill observed it; otherwise it enters as **Inferred**.
 3. Follow the step's gate. If the gate says stop, stop: report the verdict and what would change it. Don't run later steps to make the work look finished.
 
 Why: the order is the point. Building before deciding, or shipping before verifying, is the failure each playbook exists to prevent.
 
-Run a verification step through the `verifier` subagent when one is available, so the agent that built the thing doesn't grade it.
+When an independent reviewer is available and authorised, give them the [verification brief](references/verifier.md), the acceptance criteria and the exact build. Otherwise run `product-verification` against observable evidence and report that the review used the current context. Mark checks you could not run or observe as Not verified.
 
 ## 5. Record the decision
 
 Use a short handoff in natural prose. Include:
 
-- **Playbook and stage**, and why the playbook it was picked
+- **Playbook and stage**, and why the playbook was picked
 - **Each completed step's verdict**, one line each, with its confidence
 - **Stop or escalation condition** and evidence required to continue
 - **Next step**, and who owns the decision
