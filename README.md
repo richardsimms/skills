@@ -78,6 +78,10 @@ What you end up with: a recorded decision to build, a clear line on what the per
 - `verifier` is a subagent that runs `product-verification` in a fresh context.
 - [principles.md](skills/rstack-mode/principles.md) holds the eleven rules every skill and playbook follows.
 
+## Also in this marketplace: estack
+
+[estack](plugins/estack/README.md) is a second plugin. It turns Emil Kowalski's design engineering workflows from [aiforui.dev](https://aiforui.dev) into six loops that run over his skills: `screen-loop`, `build-new-loop`, `mobile-loop`, `polish-loop`, `system-loop` and `tool-loop`. It bundles none of his skills, so you install those separately. Install estack with `/plugin install estack@richardsimms`. Like rstack, it's a draft.
+
 ## Install
 
 ### Claude Code plugin

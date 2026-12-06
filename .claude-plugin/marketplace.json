@@ -5,7 +5,7 @@
     "url": "https://www.rsimms.com"
   },
   "metadata": {
-    "description": "Skills for product builders by Richard Simms."
+    "description": "Skills for product builders by Richard Simms: rstack for product judgement, estack for Emil Kowalski's design engineering workflows."
   },
   "plugins": [
     {
@@ -22,6 +22,21 @@
       "license": "MIT",
       "category": "productivity",
       "keywords": ["product", "product-management", "ai-agents", "evaluation"]
+    },
+    {
+      "name": "estack",
+      "source": "./plugins/estack",
+      "description": "Emil Kowalski's aiforui.dev workflows as loops over your installed Emil skills: screen-loop, build-new-loop, mobile-loop, polish-loop, system-loop and tool-loop. Bundles none of the skills.",
+      "version": "0.6.0",
+      "author": {
+        "name": "Richard Simms",
+        "url": "https://www.rsimms.com"
+      },
+      "homepage": "https://github.com/richardsimms/skills/tree/main/plugins/estack",
+      "repository": "https://github.com/richardsimms/skills",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["design-engineering", "ui", "workflows", "emil-kowalski", "aiforui"]
     }
   ]
 }
