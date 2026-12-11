@@ -55,6 +55,7 @@ estack contains none of Emil's skills, so course updates take effect without reb
 
 - **`shared/locating-skills.md`:** how the loops find installed skills. Skills the model can call load normally. Slash-only skills are read from the project's or your home folder's `.claude/skills` or `.agents/skills`, or from installed plugins. A project copy wins, so a repo can pin a team fork. Each run starts with a `Using:` line.
 - **`shared/gap-notes.md`:** where gap notes go (`~/.claude/estack/gaps/`) and their format, for requests no installed skill covers.
+- **`shared/gap-themes.md`:** themes, the 10/10 example format and the statuses the gap loop skills share.
 - **`shared/running-loops.md`:** how every loop runs:
   - One skill at a time, each given a concrete target.
   - **Checkpoints:** a loop pauses where Emil's skills deliberately hand you the call, such as picking a prototype, flipping break-ui's worst-case toggle, or approving learn-taste rules. It never decides those for you.
@@ -64,7 +65,20 @@ estack contains none of Emil's skills, so course updates take effect without reb
 
 ## When no skill fits
 
-If no installed skill covers a request, every loop still does the work, then writes a gap note to `~/.claude/estack/gaps/`, the same folder whichever project it runs in, in the format in [`shared/gap-notes.md`](shared/gap-notes.md). Loops never create or edit a skill themselves: skills only change through the weekly triage of those notes.
+If no installed skill covers a request, every loop still does the work, then writes a gap note to `~/.claude/estack/gaps/`, the same folder whichever project it runs in, in the format in [`shared/gap-notes.md`](shared/gap-notes.md). Loops never create or edit a skill themselves: skills only change through the gap loop below.
+
+## The gap loop
+
+Three skills turn gap notes into skills, with the user making the calls between them. Themes, examples and statuses are in [`shared/gap-themes.md`](shared/gap-themes.md).
+
+| Step | Who | Run | What happens |
+| --- | --- | --- | --- |
+| 1. Triage, weekly | Agent suggests, you pick | `/estack:gap-triage` | Groups open notes into themes by the missing decision, suggests the one or two worth fixing, and marks the picks as waiting on your examples |
+| 2. 10/10 examples | You | none | You put reference examples in `~/.claude/estack/gaps/themes/<theme>/examples/`, each with the decisions that make it right |
+| 3. Draft the skill | Agent | `/estack:gap-draft <theme>` | Works back from your examples to a new or changed skill, adds eval cases, and opens a PR. Never merges |
+| 4. Prove it | Agent, you check | `/estack:gap-prove <theme>` | Reruns each original ask with the draft, compares it with the old output and your examples, and records verdicts on the PR and notes. A note closes only when the output is clearly better |
+
+You merge the PR when the proof convinces you.
 
 Run `/estack:tool-loop check` to see which skills each loop will find, and where.
 

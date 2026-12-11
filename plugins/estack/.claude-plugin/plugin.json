@@ -1,7 +1,7 @@
 {
   "name": "estack",
-  "version": "0.7.0",
-  "description": "Emil Kowalski's aiforui.dev workflows as loops over your installed Emil skills: screen-loop, build-new-loop, mobile-loop, polish-loop, system-loop and tool-loop. Calls his skills in his order, pauses where they hand you the decision, verifies and reports. Bundles none of the skills.",
+  "version": "0.8.0",
+  "description": "Emil Kowalski's aiforui.dev workflows as loops over your installed Emil skills: screen-loop, build-new-loop, mobile-loop, polish-loop, system-loop and tool-loop, plus a gap loop (gap-triage, gap-draft, gap-prove) that turns requests no skill covered into proven skills. Calls his skills in his order, pauses where they hand you the decision, verifies and reports. Bundles none of the skills.",
   "author": {
     "name": "Richard Simms",
     "url": "https://www.rsimms.com"
