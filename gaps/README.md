@@ -1,10 +1,16 @@
 # Gaps
 
-A gap note records a request that no installed skill covered. When a loop finds no fitting skill, it still does the work with its best judgement, then writes a gap note here. The notes are the input to the weekly triage, which is the only place skills get created or changed.
+A gap note records a request that no installed skill covered. When a loop finds no fitting skill, it still does the work with its best judgement, then writes a gap note. The notes are the input to the weekly triage, which is the only place skills get created or changed.
+
+## Where notes go
+
+Loops write notes to **`~/.claude/estack/gaps/`**, not to this folder. The loops run inside other projects, so a relative `gaps/` would scatter notes across every project; one user-level folder lets triage read every note in one place. The rules the loops follow, including what to do in cloud sessions whose home folder doesn't last, ship with the plugin in [`plugins/estack/shared/gap-notes.md`](../plugins/estack/shared/gap-notes.md). That file is the canonical copy of the format; keep the copy below in step with it.
+
+This folder documents the format and holds [`_template.md`](_template.md) for writing a note by hand.
 
 ## Naming
 
-One note per request, named `YYYY-MM-DD-short-slug.md`, e.g. `2026-12-11-pricing-table-density.md`. Copy [`_template.md`](_template.md) to start.
+One note per request, named `YYYY-MM-DD-short-slug.md`, e.g. `2026-12-11-pricing-table-density.md`.
 
 ## Format
 
