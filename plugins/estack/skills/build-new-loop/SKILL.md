@@ -67,3 +67,11 @@ Then follow the verification and report sections of `running-loops.md`.
 | `break-ui` | Lane E (stability and states) of `emil-prep-for-prod`, labelled as a stand-in. It covers empty, loading and error states, not hostile data. |
 | `review-animations` | The review checklist in `emil-animations`, labelled as a stand-in |
 | `learn-taste` | `emil-learn-taste`. If neither is installed, list the corrections in the report so the user can keep them. |
+
+## When no skill fits
+If no installed skill covers this request, still complete the work
+using your best judgement. Then write a gap note to gaps/ named
+YYYY-MM-DD-short-slug.md using the gap note format. Be specific in
+"What a 10/10 would need": name the missing decision, limit or
+reference, not a general quality wish. Don't create or edit a skill
+yourself; skills only change through the weekly triage.

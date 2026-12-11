@@ -59,3 +59,11 @@ Then follow the verification section of `running-loops.md`, with touch emulation
 | `gestures` | Stop at step 2 for any hand-built gesture. Nothing else covers the track and release rules. Steps 3 and 4 can still run. |
 | `mobile-native` | `emil-mobile-native` (course). If neither is installed, skip and say so. |
 | `animation-performance` | `emil-performance` (course), labelled as a stand-in |
+
+## When no skill fits
+If no installed skill covers this request, still complete the work
+using your best judgement. Then write a gap note to gaps/ named
+YYYY-MM-DD-short-slug.md using the gap note format. Be specific in
+"What a 10/10 would need": name the missing decision, limit or
+reference, not a general quality wish. Don't create or edit a skill
+yourself; skills only change through the weekly triage.

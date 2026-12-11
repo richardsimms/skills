@@ -87,3 +87,11 @@ Don't give a Ship / Not yet verdict. That's `emil-prep-for-prod`'s job, and this
 - **One component or screen that "feels unfinished"** → `emil-ui-polish`. Five passes over a single card is overhead.
 - **A target the agent keeps missing** → `tool-loop`.
 - **The screen is still being designed** → none of these. Polish fixes finished work, and polishing a layout that's about to change wastes the pass.
+
+## When no skill fits
+If no installed skill covers this request, still complete the work
+using your best judgement. Then write a gap note to gaps/ named
+YYYY-MM-DD-short-slug.md using the gap note format. Be specific in
+"What a 10/10 would need": name the missing decision, limit or
+reference, not a general quality wish. Don't create or edit a skill
+yourself; skills only change through the weekly triage.

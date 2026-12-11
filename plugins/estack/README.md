@@ -61,6 +61,10 @@ estack contains none of Emil's skills, so course updates take effect without reb
   - One change set per step, and a look in the browser between steps.
   - **Verification at the end:** 375 to 1440px widths, touch emulation, slow 3G and an interrupted load, with before and after screenshots of every fix.
 
+## When no skill fits
+
+If no installed skill covers a request, every loop still does the work, then writes a gap note to `gaps/` in the format described in [`gaps/README.md`](../../gaps/README.md). Loops never create or edit a skill themselves: skills only change through the weekly triage of those notes.
+
 Run `/estack:tool-loop check` to see which skills each loop will find, and where.
 
 ## Status
