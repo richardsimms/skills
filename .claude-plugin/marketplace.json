@@ -27,7 +27,7 @@
       "name": "estack",
       "source": "./plugins/estack",
       "description": "Emil Kowalski's aiforui.dev workflows as loops over your installed Emil skills: screen-loop, build-new-loop, mobile-loop, polish-loop, system-loop and tool-loop. Bundles none of the skills.",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "author": {
         "name": "Richard Simms",
         "url": "https://www.rsimms.com"

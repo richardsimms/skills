@@ -140,3 +140,14 @@ Take this branch when the user wants to **check** existing work rather than prod
 ## When this doesn't apply
 
 This loop covers artifacts you judge by eye: visuals, motion, interface pieces. It doesn't cover backend logic, data fetching, state or build tooling. Say no skill applies and answer normally, because a tool for a problem with no taste decisions is a detour that looks like progress.
+
+## When no skill fits
+If no installed skill covers this request, still complete the work
+using your best judgement. Then write a gap note to
+~/.claude/estack/gaps/ named YYYY-MM-DD-short-slug.md, using the format
+and rules in `../../shared/gap-notes.md` (relative to this skill's base
+directory). That folder is the same whichever project the loop runs in,
+so weekly triage sees every note. Be specific in
+"What a 10/10 would need": name the missing decision, limit or
+reference, not a general quality wish. Don't create or edit a skill
+yourself; skills only change through the weekly triage.

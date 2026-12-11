@@ -78,3 +78,14 @@ Use the report from `running-loops.md`, with one line per gap: `mistake → gap 
 | `emil-design-system-docs` | Write the docs to the three-layer shape above by hand, and say so |
 | `emil-component-design` | Fix types to the rule above (union variants, no escape hatches) without the skill's API guidance, and say so |
 | `emil-color` | Add semantic tokens for the missing roles, but don't invent new color values. List them for the user. |
+
+## When no skill fits
+If no installed skill covers this request, still complete the work
+using your best judgement. Then write a gap note to
+~/.claude/estack/gaps/ named YYYY-MM-DD-short-slug.md, using the format
+and rules in `../../shared/gap-notes.md` (relative to this skill's base
+directory). That folder is the same whichever project the loop runs in,
+so weekly triage sees every note. Be specific in
+"What a 10/10 would need": name the missing decision, limit or
+reference, not a general quality wish. Don't create or edit a skill
+yourself; skills only change through the weekly triage.
