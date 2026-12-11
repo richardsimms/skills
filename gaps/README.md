@@ -56,11 +56,16 @@ The decisions, limits or references that were missing.
 | Status | Meaning |
 | --- | --- |
 | `open` | Written by a loop, not yet triaged |
-| `grouped` | Triage has given it a `theme` alongside related gaps |
-| `skill-drafted` | A skill or skill change has been drafted to cover the theme |
-| `closed` | Covered by a shipped skill, or decided not worth a skill |
+| `grouped` | `gap-triage` has given it a `theme` alongside related gaps |
+| `skill-drafted` | `gap-draft` has opened a PR for a skill that covers the theme |
+| `closed` | `gap-prove` reran the ask with the drafted skill and the output was clearly better |
+
+## The rest of the loop
+
+After capture, three estack skills carry a note through to a skill, with the user deciding between them: `gap-triage` (weekly: group into themes, suggest one or two, the user picks), the user's own 10/10 examples, `gap-draft` (works back from the examples to a skill and opens a PR) and `gap-prove` (reruns the original asks and closes only the notes that clearly improved). Themes, the example format and theme statuses are in [`plugins/estack/shared/gap-themes.md`](../plugins/estack/shared/gap-themes.md).
 
 ## Rules
 
 - Loops write notes; they never create or edit a skill to close a gap themselves.
-- Triage happens weekly. It sets `theme` and `status`, and decides which themes become skill work.
+- Triage happens weekly. The user picks which themes become skill work.
+- The user writes the 10/10 examples and merges skill PRs. No agent does either.

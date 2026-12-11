@@ -39,9 +39,13 @@ The decisions, limits or references that were missing.
 
 - **`date`:** the day the note was written.
 - **`loop`:** the loop that hit the gap, without the `-loop` suffix: `screen`, `build-new`, `mobile`, `polish`, `system` or `tool`.
-- **`status`:** always `open` when a loop writes it. Only triage changes it.
-- **`theme`:** leave empty. Triage fills it in.
+- **`status`:** always `open` when a loop writes it. Only the gap loop skills change it: `gap-triage` sets `grouped`, `gap-draft` sets `skill-drafted`, and `gap-prove` sets `closed` only when the rerun clearly improves on the original.
+- **`theme`:** leave empty. `gap-triage` fills it in with the theme's slug.
 - **Ask:** quote the request rather than paraphrase it.
 - **What I made:** give a path to the output, with the project it's in, since the note lives outside the project.
 - **Skills tried:** each skill considered and why it didn't fit.
 - **What a 10/10 would need:** name the missing decision, limit or reference. "A rule for how dense a pricing table can get before it splits into tabs" is useful; "better guidance on tables" is not.
+
+## After a note is written
+
+The rest of the loop runs on themes, groups of notes one skill could close. `gap-themes.md` holds the theme record, where the user's 10/10 examples go, and the statuses. The skills are `gap-triage` (weekly), `gap-draft` and `gap-prove`.
