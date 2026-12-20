@@ -1,11 +1,31 @@
 ---
 name: interaction-craft
-description: Review or specify how an interface responds to a person (states, feedback, motion, keyboard, touch, focus, accessibility and error recovery) and end with one call (Block, Fix, Refine, Keep or Unverified), the smallest corrections and the checks that would prove them. Use when reviewing a built or proposed UI, designing component states, deciding whether and how something should animate, or checking an AI-built interface. Not for whether to build it, what an AI should say or do, whether to automate a decision or ask consent, pass/fail release testing, or brand and copy choices.
+description: Prototype and compare multiple working UI variants for open design questions and playground experiments. Review or specify how an interface responds to a person (states, feedback, motion, keyboard, touch, focus, accessibility and error recovery) and end with one call (Block, Fix, Refine, Keep or Unverified), the smallest corrections and the checks that would prove them. Use when reviewing a built or proposed UI, designing component states, deciding whether and how something should animate, or checking an AI-built interface. Not for whether to build it, what an AI should say or do, whether to automate a decision or ask consent, pass/fail release testing, or brand and copy choices.
 ---
 
 # Interaction craft
 
 **Does it feel right to use?**
+
+## Choose the mode first
+
+For a UI prototype, playground experiment or open-ended interaction design build, run the variant workflow below. For critique alone, a specified implementation or a targeted fix, go straight to the review rules below. Respect explicit limits on scope, variant count and editing. Review-only restrictions apply to review mode.
+
+## Prototype variants
+
+1. Write one question about a moment in the task. Preserve the first working version as a baseline. Choose observable criteria before building, including one cost the design must avoid.
+2. Sketch five approaches in a sentence each. Build three working variants by default. Give each a different interaction model, prediction and downside. If changing colours, spacing or easing would turn one into another, replace it. For a narrow motion study vary the behaviour under interruption or reversal.
+3. Make comparison immediate. Use the same realistic fixture, viewport and starting state. Provide a labelled, keyboard-accessible switcher and reset in the existing playground or an isolated preview. Keep comparison controls out of production. Give each option equal care with typography, alignment, focus and feedback.
+4. Perform the same task in each version at normal speed. Try rapid reversal, keyboard, touch, reduced motion and a relevant failure case. Record observations against the criteria. Label anything untested. If execution is unavailable, provide runnable steps and leave the choice provisional.
+5. Recommend a direction and explain what it sacrifices. Keep all variants available for the designer to try. If the choice is delegated, proceed. Otherwise keep refinement reversible and leave production unchanged until selection.
+6. Refine the leading version. Inspect the awkward intermediate frame in slow motion. Expose a temporary control for the uncertain property, vary one thing at a time, then remove one detail and compare. Repeat the task against the baseline at full speed. Keep changes with a visible or behavioural benefit.
+7. Return the preview location, how to switch and reset, a short comparison, the recommendation, what changed during refinement and what remains unverified. End here. Run the review below separately when requested.
+
+### Example
+
+Can someone inspect a job and return to the same place in the feed? Compare inline expansion, a draggable sheet and a persistent split view. Open the same long advert, scroll, then dismiss halfway through a transition. Check whether the original row stays visible, focus returns and the next job is reachable. A smoother entrance cannot compensate for losing the reader's place.
+
+## Review mode
 
 People judge a product by how it responds: did my action register, what state am I in, can I get out. Your job is to find where the interface misleads, excludes or strands someone, name the smallest correction and say how to prove it. You recommend; the owner decides.
 
